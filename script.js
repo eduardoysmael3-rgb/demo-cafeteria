@@ -40,45 +40,73 @@ const CAFE_CONFIG = {
   ],
 };
 
-const CATEGORIES = ["Todos", "Café", "Fríos", "Pastelería", "Salados"];
-
+/*
+  Todos los productos y fotos originales se conservan intactos,
+  reorganizados en las pestañas:
+    - "cafe": cafés calientes y fríos
+    - "otras-bebidas": tés, infusiones, limonadas y jugos (sin café)
+    - "postres": pastelería, tortas y dulces
+    - "salados": opciones saladas (desplegable discreto dentro de Postres)
+*/
 const MENU_ITEMS = [
-  // Café
+  // ================= CAFÉ (calientes y fríos) =================
   {
     id: "flat-white",
     name: "Flat White",
-    category: "Café",
+    group: "cafe",
+    sublabel: "Café caliente",
     price: 4400,
     description:
       "Doble espresso de origen y leche texturizada sedosa con arte latte clásico. Disponible con leche vegetal.",
     dietary: ["Sin Gluten"],
-    favorite: true,
+    featured: true,
     image: "assets/fav-flatwhite.jpg",
     imageAlt: "Flat White en taza de cerámica crema artesanal con arte latte rosetta",
     badge: "Favorito",
   },
   {
+    id: "filtrado-v60",
+    name: "Filtrado V60",
+    group: "cafe",
+    sublabel: "Método manual",
+    price: 4800,
+    description:
+      "Extracción manual al momento con perfil limpio, dulzor de miel y acidez cítrica brillante.",
+    dietary: ["Vegano", "Sin Gluten"],
+    featured: true,
+    image: "assets/about-roastery.jpg",
+    imageAlt: "Barista preparando un café filtrado V60 con tetera cuello de cisne",
+    badge: "Origen único",
+  },
+  {
+    id: "cold-brew-naranja",
+    name: "Cold Brew Naranja & Tónica",
+    group: "cafe",
+    sublabel: "Café frío",
+    price: 5400,
+    description:
+      "Macerado en frío durante 18 horas sobre agua tónica artesanal y rodaja de naranja deshidratada.",
+    dietary: ["Vegano", "Sin Gluten"],
+    featured: true,
+    image: "assets/fav-coldbrew.jpg",
+    imageAlt: "Vaso acanalado de cold brew con tónica, hielo cristalino y rodaja de naranja",
+    badge: "Café frío",
+  },
+  {
     id: "espresso-doble",
     name: "Espresso Doble",
-    category: "Café",
+    group: "cafe",
+    sublabel: "Caliente",
     price: 3400,
     description:
       "Extracción de 18 g de Colombia Huila con cuerpo cremoso y notas a cacao amargo y avellana.",
     dietary: ["Vegano", "Sin Gluten"],
   },
   {
-    id: "filtrado-v60",
-    name: "Filtrado V60",
-    category: "Café",
-    price: 4800,
-    description:
-      "Extracción manual al momento con perfil limpio, dulzor de miel y acidez cítrica brillante.",
-    dietary: ["Vegano", "Sin Gluten"],
-  },
-  {
     id: "capuccino-casa",
     name: "Capuccino de la Casa",
-    category: "Café",
+    group: "cafe",
+    sublabel: "Caliente",
     price: 4300,
     description:
       "Doble shot, espuma cremosa aterciopelada y toque opcional de cacao amargo orgánico.",
@@ -87,31 +115,18 @@ const MENU_ITEMS = [
   {
     id: "latte-avena-cardamomo",
     name: "Latte de Avena y Cardamomo",
-    category: "Café",
+    group: "cafe",
+    sublabel: "Caliente",
     price: 5100,
     description:
       "Espresso balanceado, bebida de avena barista y sirope casero de cardamomo recién molido.",
     dietary: ["Vegano", "Sin Gluten"],
   },
-
-  // Fríos
-  {
-    id: "cold-brew-naranja",
-    name: "Cold Brew Naranja & Tónica",
-    category: "Fríos",
-    price: 5400,
-    description:
-      "Macerado en frío durante 18 horas sobre agua tónica artesanal y rodaja de naranja deshidratada.",
-    dietary: ["Vegano", "Sin Gluten"],
-    favorite: true,
-    image: "assets/fav-coldbrew.jpg",
-    imageAlt: "Vaso acanalado de cold brew con tónica, hielo cristalino y rodaja de naranja",
-    badge: "Frío de estación",
-  },
   {
     id: "iced-latte-caramelo",
     name: "Iced Latte Caramelo Salado",
-    category: "Fríos",
+    group: "cafe",
+    sublabel: "Café frío",
     price: 5300,
     description:
       "Doble espresso sobre hielo cristal, leche a elección y caramelo artesanal con sal marina.",
@@ -120,32 +135,67 @@ const MENU_ITEMS = [
   {
     id: "espresso-tonic-romero",
     name: "Espresso Tonic de Romero",
-    category: "Fríos",
+    group: "cafe",
+    sublabel: "Café frío",
     price: 5100,
     description:
       "Shot intenso de tueste medio, tónica botánica seca y rama fresca de romero de huerta.",
     dietary: ["Vegano", "Sin Gluten"],
   },
+
+  // ================= OTRAS BEBIDAS (sin café) =================
   {
     id: "matcha-latte-frio",
     name: "Matcha Latte Helado",
-    category: "Fríos",
+    group: "otras-bebidas",
+    sublabel: "Té frío",
     price: 5600,
     description:
       "Matcha ceremonial japonés batido con chasen sobre hielo y bebida de almendras cremosa.",
     dietary: ["Vegano", "Sin Gluten"],
   },
+  {
+    id: "chai-latte-especiado",
+    name: "Chai Latte Especiado",
+    group: "otras-bebidas",
+    sublabel: "Infusión tibia",
+    price: 4900,
+    description:
+      "Té negro infusionado con canela, jengibre, cardamomo y clavo sobre leche cremosa a elección.",
+    dietary: ["Sin Gluten"],
+  },
+  {
+    id: "limonada-hibiscus",
+    name: "Limonada de Hibiscus & Jengibre",
+    group: "otras-bebidas",
+    sublabel: "Fría",
+    price: 4300,
+    description:
+      "Infusión fría de flores de hibiscus, jugo de limón recién exprimido, toque de jengibre y soda.",
+    dietary: ["Vegano", "Sin Gluten"],
+  },
+  {
+    id: "jugo-naranja-curcuma",
+    name: "Jugo Natural de Naranja & Cúrcuma",
+    group: "otras-bebidas",
+    sublabel: "Jugo prensado",
+    price: 4500,
+    description:
+      "Naranjas dulces exprimidas al momento con zanahoria fresca, cúrcuma rallada y un dejo de miel o agave.",
+    dietary: ["Vegano", "Sin Gluten"],
+  },
 
-  // Pastelería
+  // ================= POSTRES (pastelería, tortas y dulces) =================
   {
     id: "rollo-cardamomo",
     name: "Rollo de Cardamomo",
-    category: "Pastelería",
+    group: "postres",
+    sublabel: "Pastelería",
     price: 4200,
     description:
       "Masa trenzada de fermentación lenta con manteca, cardamomo tostado y azúcar perlada.",
     dietary: [],
-    favorite: true,
+    featured: true,
     image: "assets/fav-cardamomo.jpg",
     imageAlt: "Rollo trenzado de cardamomo brillante sobre plato de cerámica moteado",
     badge: "Horneado hoy",
@@ -153,7 +203,8 @@ const MENU_ITEMS = [
   {
     id: "croissant-manteca",
     name: "Croissant de Manteca",
-    category: "Pastelería",
+    group: "postres",
+    sublabel: "Laminado",
     price: 3800,
     description:
       "Laminado clásico de corteza hojaldrada y miga alveolar ligera, tibio desde las ocho.",
@@ -162,7 +213,8 @@ const MENU_ITEMS = [
   {
     id: "cookie-choco-avellana",
     name: "Cookie de Chocolate & Avellana",
-    category: "Pastelería",
+    group: "postres",
+    sublabel: "Dulce",
     price: 3900,
     description:
       "Elaborada con harina de almendras, chocolate 70% cacao, avellanas tostadas y escamas de sal.",
@@ -171,7 +223,8 @@ const MENU_ITEMS = [
   {
     id: "budin-limon-amapola",
     name: "Budín de Limón y Amapola",
-    category: "Pastelería",
+    group: "postres",
+    sublabel: "Pastelería",
     price: 4100,
     description:
       "Húmedo y aromático, preparado con aceite de oliva suave, ralladura cítrica y semillas de amapola.",
@@ -180,23 +233,25 @@ const MENU_ITEMS = [
   {
     id: "tarta-almendras-peras",
     name: "Tarta de Almendras y Peras",
-    category: "Pastelería",
+    group: "postres",
+    sublabel: "Torta",
     price: 5200,
     description:
       "Base crocante de trigo sarraceno, crema vegetal de vainilla en rama y peras asadas a la canela.",
     dietary: ["Vegano", "Sin Gluten"],
   },
 
-  // Salados
+  // ================= SALADOS (conservados en desplegable discreto) =================
   {
     id: "tostada-palta",
     name: "Tostada de Masa Madre & Palta",
-    category: "Salados",
+    group: "salados",
+    sublabel: "Salado",
     price: 7600,
     description:
       "Pan de campo tostado, palta pisada, cherrys asados al oliva, sésamo tostado y brotes frescos.",
     dietary: ["Vegano"],
-    favorite: true,
+    featured: true,
     image: "assets/fav-tostada.jpg",
     imageAlt: "Tostada de masa madre con palta pisada, tomates cherry asados y sésamo",
     badge: "Brunch",
@@ -204,7 +259,8 @@ const MENU_ITEMS = [
   {
     id: "bowl-huevos-ricotta",
     name: "Huevos Revueltos & Ricotta",
-    category: "Salados",
+    group: "salados",
+    sublabel: "Salado",
     price: 8400,
     description:
       "Huevos pastoriles cremosos, ricotta tibia, hierbas aromáticas y pan artesanal libre de gluten.",
@@ -213,7 +269,8 @@ const MENU_ITEMS = [
   {
     id: "sandwich-hongos",
     name: "Sándwich de Hongos Asados",
-    category: "Salados",
+    group: "salados",
+    sublabel: "Salado",
     price: 8200,
     description:
       "Portobellos glaseados al tomillo, hummus de zanahoria asada y rúcula en ciabatta tibia.",
@@ -222,7 +279,8 @@ const MENU_ITEMS = [
   {
     id: "arepa-maiz-cabra",
     name: "Arepa de Maíz & Queso de Cabra",
-    category: "Salados",
+    group: "salados",
+    sublabel: "Salado",
     price: 7900,
     description:
       "Maíz blanco grillado al momento, palta fresca, queso de cabra tibio y pico de gallo suave.",
@@ -230,11 +288,13 @@ const MENU_ITEMS = [
   },
 ];
 
+const TAB_IDS = ["cafe", "otras-bebidas", "postres", "reservar"];
+
 /* =========================================================
    Estado de la aplicación
    ========================================================= */
 const state = {
-  category: "Todos",
+  activeTab: "cafe",
   dietary: new Set(),
   cart: new Map(), // id -> quantity
   deliveryMode: "Retiro en barra",
@@ -248,18 +308,40 @@ const el = {
   mobileNavBackdrop: document.getElementById("mobile-nav-backdrop"),
   mobileStatusText: document.getElementById("mobile-status-text"),
   heroOpenStatus: document.getElementById("hero-open-status"),
-  favoritesGrid: document.getElementById("favorites-grid"),
-  categoryFilters: document.getElementById("category-filters"),
-  dietaryFilters: document.getElementById("dietary-filters"),
-  menuGrid: document.getElementById("menu-grid"),
-  menuEmpty: document.getElementById("menu-empty"),
-  resultsCount: document.getElementById("menu-results-count"),
-  clearFiltersBtn: document.getElementById("clear-filters-btn"),
-  emptyResetBtn: document.getElementById("empty-reset-btn"),
-  hoursList: document.getElementById("hours-list"),
-  liveStatusPill: document.getElementById("live-status-pill"),
-  liveStatusText: document.getElementById("live-status-text"),
-  copyAddressBtn: document.getElementById("copy-address-btn"),
+  heroStatusDot: document.getElementById("hero-status-dot"),
+  experience: document.getElementById("experiencia"),
+  tabButtons: Array.from(document.querySelectorAll(".primary-tab")),
+  tabPanels: {
+    cafe: document.getElementById("panel-cafe"),
+    "otras-bebidas": document.getElementById("panel-otras-bebidas"),
+    postres: document.getElementById("panel-postres"),
+    reservar: document.getElementById("panel-reservar"),
+  },
+  navTabLinks: Array.from(document.querySelectorAll(".nav-tab-link")),
+  featuredCafe: document.getElementById("featured-cafe"),
+  listCafe: document.getElementById("list-cafe"),
+  emptyCafe: document.getElementById("empty-cafe"),
+  listOtrasBebidas: document.getElementById("list-otras-bebidas"),
+  emptyOtrasBebidas: document.getElementById("empty-otras-bebidas"),
+  featuredPostres: document.getElementById("featured-postres"),
+  listPostres: document.getElementById("list-postres"),
+  emptyPostres: document.getElementById("empty-postres"),
+  featuredSalados: document.getElementById("featured-salados"),
+  listSalados: document.getElementById("list-salados"),
+  menuFootnote: document.getElementById("menu-footnote"),
+  // Reserva
+  reservationForm: document.getElementById("reservation-form"),
+  resName: document.getElementById("res-name"),
+  resGuests: document.getElementById("res-guests"),
+  resDate: document.getElementById("res-date"),
+  resTime: document.getElementById("res-time"),
+  reserveError: document.getElementById("reserve-error"),
+  reserveConfirmation: document.getElementById("reserve-confirmation"),
+  confirmCode: document.getElementById("confirm-code"),
+  confirmSummary: document.getElementById("confirm-summary"),
+  confirmWhatsappBtn: document.getElementById("confirm-whatsapp-btn"),
+  reserveNewBtn: document.getElementById("reserve-new-btn"),
+  // Pedido WhatsApp
   headerOrderBtn: document.getElementById("header-order-btn"),
   headerOrderBadge: document.getElementById("header-order-badge"),
   drawer: document.getElementById("order-drawer"),
@@ -280,7 +362,6 @@ const el = {
   toast: document.getElementById("toast"),
   currentYear: document.getElementById("current-year"),
   directionsLink: document.getElementById("directions-link"),
-  cafeMap: document.getElementById("cafe-map"),
 };
 
 /* =========================================================
@@ -291,8 +372,7 @@ function formatPrice(amount) {
 }
 
 function buildWhatsAppUrl(message) {
-  const encoded = encodeURIComponent(message);
-  return `https://wa.me/${CAFE_CONFIG.whatsappNumber}?text=${encoded}`;
+  return `https://wa.me/${CAFE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 function escapeHtml(text) {
@@ -304,6 +384,13 @@ function escapeHtml(text) {
 function parseMinutes(hhmm) {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;
+}
+
+function toLocalISODate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
 }
 
 let toastTimer = null;
@@ -333,8 +420,7 @@ function showToast(message) {
 function renderDietTags(dietary = []) {
   return dietary
     .map((tag) => {
-      const isVegan = tag === "Vegano";
-      const cls = isVegan ? "is-vegan" : "is-gf";
+      const cls = tag === "Vegano" ? "is-vegan" : "is-gf";
       return `<span class="diet-tag ${cls}">${escapeHtml(tag)}</span>`;
     })
     .join("");
@@ -361,6 +447,13 @@ function renderActionControl(itemId) {
   `;
 }
 
+function getScheduleForDay(dayIndex) {
+  return (
+    CAFE_CONFIG.schedule.find((slot) => slot.days.includes(dayIndex)) ||
+    CAFE_CONFIG.schedule[0]
+  );
+}
+
 /* =========================================================
    Hidratar datos de marca desde CAFE_CONFIG
    ========================================================= */
@@ -382,14 +475,6 @@ function hydrateBrand() {
   document.querySelectorAll("[data-cafe-phone-display]").forEach((node) => {
     node.textContent = CAFE_CONFIG.phoneDisplay;
   });
-  document.querySelectorAll("[data-cafe-email]").forEach((node) => {
-    node.textContent = CAFE_CONFIG.email;
-    node.href = `mailto:${CAFE_CONFIG.email}`;
-  });
-  document.querySelectorAll("[data-cafe-instagram]").forEach((node) => {
-    node.textContent = CAFE_CONFIG.instagramHandle;
-    node.href = CAFE_CONFIG.instagramUrl;
-  });
 
   const genericWaUrl = buildWhatsAppUrl(
     `¡Hola ${CAFE_CONFIG.fullName}! Quisiera hacer un pedido o consulta.`
@@ -406,186 +491,316 @@ function hydrateBrand() {
   if (el.currentYear) {
     el.currentYear.textContent = String(new Date().getFullYear());
   }
+
+  // Contadores en las pestañas
+  const countCafe = MENU_ITEMS.filter((i) => i.group === "cafe").length;
+  const countBebidas = MENU_ITEMS.filter((i) => i.group === "otras-bebidas").length;
+  const countPostres = MENU_ITEMS.filter((i) => i.group === "postres").length;
+  const c1 = document.getElementById("count-cafe");
+  const c2 = document.getElementById("count-otras-bebidas");
+  const c3 = document.getElementById("count-postres");
+  if (c1) c1.textContent = String(countCafe);
+  if (c2) c2.textContent = String(countBebidas);
+  if (c3) c3.textContent = String(countPostres);
 }
 
 /* =========================================================
-   Horarios y estado en vivo ("Abierto ahora" / "Cerrado")
+   Estado en vivo ("Abierto ahora" / horario de hoy)
    ========================================================= */
-function renderHoursAndStatus() {
+function renderStatus() {
   const now = new Date();
-  const today = now.getDay();
+  const slot = getScheduleForDay(now.getDay());
   const currentMins = now.getHours() * 60 + now.getMinutes();
+  const isOpen =
+    currentMins >= parseMinutes(slot.open) &&
+    currentMins < parseMinutes(slot.close);
 
-  let isOpenNow = false;
-  let todaySlot = null;
+  if (el.heroOpenStatus) {
+    el.heroOpenStatus.textContent = isOpen
+      ? `Abierto ahora · hasta ${slot.close}`
+      : `Hoy · ${slot.display}`;
+  }
+  if (el.heroStatusDot) {
+    el.heroStatusDot.classList.toggle("is-closed", !isOpen);
+  }
+  if (el.mobileStatusText) {
+    el.mobileStatusText.textContent = isOpen
+      ? `Abierto ahora · Cierra ${slot.close}`
+      : `Horario de hoy: ${slot.display}`;
+  }
+}
 
-  el.hoursList.innerHTML = CAFE_CONFIG.schedule
-    .map((slot) => {
-      const isToday = slot.days.includes(today);
-      if (isToday) {
-        todaySlot = slot;
-        const openM = parseMinutes(slot.open);
-        const closeM = parseMinutes(slot.close);
-        isOpenNow = currentMins >= openM && currentMins < closeM;
-      }
-      return `
-        <div class="hours-row ${isToday ? "is-today" : ""}">
-          <span class="hours-day">
-            ${isToday ? '<span class="today-dot" aria-hidden="true"></span>' : ""}
-            <span>${escapeHtml(slot.label)}${isToday ? " (hoy)" : ""}</span>
-          </span>
-          <span class="hours-time">${escapeHtml(slot.display)}</span>
+/* =========================================================
+   Renderizado de productos por pestaña
+   ========================================================= */
+function matchesDiet(item) {
+  return [...state.dietary].every((tag) => item.dietary.includes(tag));
+}
+
+function renderFeaturedCard(item) {
+  return `
+    <article class="featured-card">
+      <div class="featured-media">
+        <img
+          src="${escapeHtml(item.image)}"
+          alt="${escapeHtml(item.imageAlt || item.name)}"
+          width="640"
+          height="480"
+          loading="lazy"
+        />
+        <span class="fav-badge">${escapeHtml(item.badge || item.sublabel)}</span>
+      </div>
+      <div class="featured-body">
+        <div class="menu-card-head">
+          <h3 class="menu-card-title">${escapeHtml(item.name)}</h3>
+          <span class="price">${formatPrice(item.price)}</span>
         </div>
-      `;
-    })
-    .join("");
+        <p class="menu-card-desc">${escapeHtml(item.description)}</p>
+        <div class="menu-card-foot">
+          <div class="menu-card-tags">
+            ${item.sublabel ? `<span class="category-tag">${escapeHtml(item.sublabel)}</span>` : ""}
+            ${renderDietTags(item.dietary)}
+          </div>
+          ${renderActionControl(item.id)}
+        </div>
+      </div>
+    </article>
+  `;
+}
 
-  if (todaySlot) {
-    const statusMessage = isOpenNow
-      ? `Abierto ahora · Cierra ${todaySlot.close}`
-      : currentMins < parseMinutes(todaySlot.open)
-        ? `Cerrado · Abre hoy ${todaySlot.open}`
-        : `Cerrado por hoy · ${todaySlot.display}`;
+function renderTextCard(item, idx = 0) {
+  const delay = Math.min(idx * 25, 180);
+  return `
+    <article class="menu-card" style="animation-delay: ${delay}ms">
+      <div>
+        <div class="menu-card-head">
+          <h3 class="menu-card-title">${escapeHtml(item.name)}</h3>
+          <span class="price">${formatPrice(item.price)}</span>
+        </div>
+        <p class="menu-card-desc">${escapeHtml(item.description)}</p>
+      </div>
+      <div class="menu-card-foot">
+        <div class="menu-card-tags">
+          ${item.sublabel ? `<span class="category-tag">${escapeHtml(item.sublabel)}</span>` : ""}
+          ${renderDietTags(item.dietary)}
+        </div>
+        ${renderActionControl(item.id)}
+      </div>
+    </article>
+  `;
+}
 
-    el.liveStatusText.textContent = statusMessage;
-    el.liveStatusPill.classList.toggle("is-closed", !isOpenNow);
-    el.heroOpenStatus.textContent = isOpenNow
-      ? `Abierto ahora · hasta ${todaySlot.close}`
-      : `Hoy · ${todaySlot.display}`;
-    el.mobileStatusText.textContent = isOpenNow
-      ? `Abierto ahora · Cierra ${todaySlot.close}`
-      : `Horario de hoy: ${todaySlot.display}`;
+function renderAllGroups() {
+  // Café
+  const cafeItems = MENU_ITEMS.filter((i) => i.group === "cafe" && matchesDiet(i));
+  const cafeFeatured = cafeItems.filter((i) => i.featured && i.image);
+  const cafeRegular = cafeItems.filter((i) => !(i.featured && i.image));
+  el.featuredCafe.innerHTML = cafeFeatured.map(renderFeaturedCard).join("");
+  el.featuredCafe.hidden = cafeFeatured.length === 0;
+  el.listCafe.innerHTML = cafeRegular.map(renderTextCard).join("");
+  el.listCafe.hidden = cafeRegular.length === 0;
+  el.emptyCafe.hidden = cafeItems.length > 0;
+
+  // Otras Bebidas
+  const bebidasItems = MENU_ITEMS.filter(
+    (i) => i.group === "otras-bebidas" && matchesDiet(i)
+  );
+  el.listOtrasBebidas.innerHTML = bebidasItems.map(renderTextCard).join("");
+  el.listOtrasBebidas.hidden = bebidasItems.length === 0;
+  el.emptyOtrasBebidas.hidden = bebidasItems.length > 0;
+
+  // Postres
+  const postresItems = MENU_ITEMS.filter(
+    (i) => i.group === "postres" && matchesDiet(i)
+  );
+  const postresFeatured = postresItems.filter((i) => i.featured && i.image);
+  const postresRegular = postresItems.filter((i) => !(i.featured && i.image));
+  el.featuredPostres.innerHTML = postresFeatured.map(renderFeaturedCard).join("");
+  el.featuredPostres.hidden = postresFeatured.length === 0;
+  el.listPostres.innerHTML = postresRegular.map(renderTextCard).join("");
+  el.listPostres.hidden = postresRegular.length === 0;
+  el.emptyPostres.hidden = postresItems.length > 0;
+
+  // Salados (conservados intactos dentro del desplegable en Postres)
+  const saladosItems = MENU_ITEMS.filter((i) => i.group === "salados");
+  const saladosFeatured = saladosItems.filter((i) => i.featured && i.image);
+  const saladosRegular = saladosItems.filter((i) => !(i.featured && i.image));
+  el.featuredSalados.innerHTML = saladosFeatured.map(renderFeaturedCard).join("");
+  el.listSalados.innerHTML = saladosRegular.map(renderTextCard).join("");
+}
+
+function syncDietaryChipsUI() {
+  document.querySelectorAll(".diet-chip[data-diet]").forEach((chip) => {
+    const active = state.dietary.has(chip.dataset.diet);
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+}
+
+/* =========================================================
+   Cambio suave entre las 4 pestañas principales
+   ========================================================= */
+function activateTab(tabId, options = {}) {
+  if (!TAB_IDS.includes(tabId)) return;
+  const { scrollToTabs = false, focusTab = false } = options;
+
+  state.activeTab = tabId;
+
+  // Actualizar botones del tablist
+  el.tabButtons.forEach((btn) => {
+    const isActive = btn.dataset.tab === tabId;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+    btn.tabIndex = isActive ? 0 : -1;
+    if (isActive) {
+      // Asegurar que la pestaña activa sea visible si hay scroll horizontal en móvil
+      btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      if (focusTab) btn.focus();
+    }
+  });
+
+  // Actualizar enlaces activos en navegación superior
+  el.navTabLinks.forEach((link) => {
+    link.classList.toggle("is-active", link.dataset.gotoTab === tabId);
+  });
+
+  // Mostrar solo el panel seleccionado con transición fade-in limpia
+  Object.entries(el.tabPanels).forEach(([id, panel]) => {
+    if (!panel) return;
+    const isTarget = id === tabId;
+    if (isTarget) {
+      panel.hidden = false;
+      panel.classList.remove("is-active");
+      void panel.offsetWidth; // Reinicia animación fade-in
+      panel.classList.add("is-active");
+    } else {
+      panel.hidden = true;
+      panel.classList.remove("is-active");
+    }
+  });
+
+  // Ocultar nota del menú en la pestaña Reservar Mesa
+  if (el.menuFootnote) {
+    el.menuFootnote.hidden = tabId === "reservar";
+  }
+
+  if (scrollToTabs && el.experience) {
+    const headerOffset = el.header ? el.header.offsetHeight : 68;
+    const targetTop =
+      el.experience.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
   }
 }
 
 /* =========================================================
-   Render: Favoritos de la casa
+   Formulario de reserva de mesa
    ========================================================= */
-function renderFavorites() {
-  const favorites = MENU_ITEMS.filter((item) => item.favorite);
-  el.favoritesGrid.innerHTML = favorites
-    .map(
-      (item) => `
-        <article class="fav-card reveal is-visible">
-          <div class="fav-media">
-            <img
-              src="${escapeHtml(item.image)}"
-              alt="${escapeHtml(item.imageAlt || item.name)}"
-              width="600"
-              height="750"
-              loading="lazy"
-            />
-            <span class="fav-badge">${escapeHtml(item.badge || item.category)}</span>
-          </div>
-          <div class="fav-body">
-            <h3 class="fav-title">${escapeHtml(item.name)}</h3>
-            <p class="fav-desc">${escapeHtml(item.description)}</p>
-            ${
-              item.dietary.length
-                ? `<div class="fav-tags">${renderDietTags(item.dietary)}</div>`
-                : ""
-            }
-            <div class="fav-foot">
-              <span class="price">${formatPrice(item.price)}</span>
-              ${renderActionControl(item.id)}
-            </div>
-          </div>
-        </article>
-      `
-    )
-    .join("");
-}
+function populateTimeSlots(dateStr) {
+  if (!el.resTime) return;
+  const previous = el.resTime.value;
+  let dayIndex = new Date().getDay();
+  if (dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    dayIndex = new Date(y, m - 1, d).getDay();
+  }
+  const slot = getScheduleForDay(dayIndex);
+  const start = parseMinutes(slot.open) + 30;
+  const end = parseMinutes(slot.close) - 30;
 
-/* =========================================================
-   Render: Filtros y Menú interactivo
-   ========================================================= */
-function renderCategoryTabs() {
-  el.categoryFilters.innerHTML = CATEGORIES.map((cat) => {
-    const count =
-      cat === "Todos"
-        ? MENU_ITEMS.length
-        : MENU_ITEMS.filter((item) => item.category === cat).length;
-    const isActive = state.category === cat;
-    return `
-      <button
-        type="button"
-        class="cat-tab ${isActive ? "is-active" : ""}"
-        data-category="${escapeHtml(cat)}"
-        aria-pressed="${isActive ? "true" : "false"}"
-      >
-        <span>${escapeHtml(cat)}</span>
-        <span class="cat-count">${count}</span>
-      </button>
-    `;
-  }).join("");
-}
-
-function getFilteredMenu() {
-  return MENU_ITEMS.filter((item) => {
-    const matchesCat = state.category === "Todos" || item.category === state.category;
-    const matchesDiet = [...state.dietary].every((tag) => item.dietary.includes(tag));
-    return matchesCat && matchesDiet;
-  });
-}
-
-function renderMenu() {
-  const filtered = getFilteredMenu();
-  const hasActiveFilters = state.category !== "Todos" || state.dietary.size > 0;
-
-  el.clearFiltersBtn.hidden = !hasActiveFilters;
-
-  const dietLabel =
-    state.dietary.size > 0 ? ` · ${[...state.dietary].join(" + ")}` : "";
-  el.resultsCount.textContent =
-    filtered.length === 1
-      ? `Mostrando 1 producto${dietLabel}`
-      : `Mostrando ${filtered.length} productos${dietLabel}`;
-
-  if (filtered.length === 0) {
-    el.menuGrid.innerHTML = "";
-    el.menuEmpty.hidden = false;
-    return;
+  const options = [];
+  for (let mins = start; mins <= end; mins += 30) {
+    const h = String(Math.floor(mins / 60)).padStart(2, "0");
+    const m = String(mins % 60).padStart(2, "0");
+    options.push(`${h}:${m}`);
   }
 
-  el.menuEmpty.hidden = true;
-  el.menuGrid.innerHTML = filtered
-    .map((item, idx) => {
-      const delay = Math.min(idx * 25, 220);
-      return `
-        <article class="menu-card" style="animation-delay: ${delay}ms">
-          <div>
-            <div class="menu-card-head">
-              <h3 class="menu-card-title">${escapeHtml(item.name)}</h3>
-              <span class="price">${formatPrice(item.price)}</span>
-            </div>
-            <p class="menu-card-desc">${escapeHtml(item.description)}</p>
-          </div>
-          <div class="menu-card-foot">
-            <div class="menu-card-tags">
-              ${
-                state.category === "Todos"
-                  ? `<span class="category-tag">${escapeHtml(item.category)}</span>`
-                  : ""
-              }
-              ${renderDietTags(item.dietary)}
-            </div>
-            ${renderActionControl(item.id)}
-          </div>
-        </article>
-      `;
-    })
+  el.resTime.innerHTML = options
+    .map((time) => `<option value="${time}">${time} hs</option>`)
     .join("");
+
+  if (options.includes(previous)) {
+    el.resTime.value = previous;
+  } else if (options.includes("11:00")) {
+    el.resTime.value = "11:00";
+  } else if (options.length > 0) {
+    el.resTime.value = options[0];
+  }
 }
 
-function resetFilters() {
-  state.category = "Todos";
-  state.dietary.clear();
-  el.dietaryFilters.querySelectorAll(".diet-chip").forEach((chip) => {
-    chip.classList.remove("is-active");
-    chip.setAttribute("aria-pressed", "false");
+function initReservationForm() {
+  if (!el.resDate) return;
+  const today = new Date();
+  const minDate = toLocalISODate(today);
+  el.resDate.min = minDate;
+  el.resDate.value = minDate;
+  populateTimeSlots(minDate);
+
+  el.resDate.addEventListener("change", () => {
+    populateTimeSlots(el.resDate.value);
   });
-  renderCategoryTabs();
-  renderMenu();
+
+  el.reservationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = el.resName.value.trim();
+    const guests = el.resGuests.value;
+    const dateVal = el.resDate.value;
+    const timeVal = el.resTime.value;
+
+    if (!name || name.length < 2) {
+      el.reserveError.textContent = "Ingresá tu nombre para registrar la reserva.";
+      el.reserveError.hidden = false;
+      el.resName.focus();
+      return;
+    }
+    if (!dateVal) {
+      el.reserveError.textContent = "Seleccioná una fecha válida.";
+      el.reserveError.hidden = false;
+      el.resDate.focus();
+      return;
+    }
+    if (!timeVal) {
+      el.reserveError.textContent = "Elegí un horario disponible.";
+      el.reserveError.hidden = false;
+      el.resTime.focus();
+      return;
+    }
+
+    el.reserveError.hidden = true;
+
+    const [y, m, d] = dateVal.split("-").map(Number);
+    const formattedDate = new Date(y, m - 1, d).toLocaleDateString("es-AR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+    const guestsLabel = guests === "1" ? "1 persona" : `${guests} personas`;
+    const codeNum = Math.floor(100 + Math.random() * 900);
+    const code = `BRM-${codeNum}`;
+
+    el.confirmCode.textContent = `Código #${code}`;
+    el.confirmSummary.textContent = `${name}, tu mesa para ${guestsLabel} quedó reservada para el ${formattedDate} a las ${timeVal} hs en ${CAFE_CONFIG.fullName}.`;
+
+    const waMsg = [
+      `¡Hola ${CAFE_CONFIG.fullName}! Quisiera confirmar mi reserva de mesa:`,
+      `• Código: #${code}`,
+      `• Nombre: ${name}`,
+      `• Personas: ${guestsLabel}`,
+      `• Fecha: ${formattedDate}`,
+      `• Hora: ${timeVal} hs`,
+    ].join("\n");
+    el.confirmWhatsappBtn.href = buildWhatsAppUrl(waMsg);
+
+    el.reservationForm.hidden = true;
+    el.reserveConfirmation.hidden = false;
+    showToast("Reserva registrada correctamente");
+  });
+
+  el.reserveNewBtn.addEventListener("click", () => {
+    el.reserveConfirmation.hidden = true;
+    el.reservationForm.hidden = false;
+    el.resName.value = "";
+    el.resName.focus();
+  });
 }
 
 /* =========================================================
@@ -610,14 +825,12 @@ function getCartSummary() {
 function updateCartUI() {
   const { count, total, lines } = getCartSummary();
 
-  // Badges en header y botón flotante
   [el.headerOrderBadge, el.whatsappBadge].forEach((badge) => {
     if (!badge) return;
     badge.textContent = String(count);
     badge.hidden = count === 0;
   });
 
-  // Contenido del drawer
   const hasItems = lines.length > 0;
   el.drawerEmpty.hidden = hasItems;
   el.cartList.hidden = !hasItems;
@@ -656,9 +869,7 @@ function updateCartUI() {
     el.sendWhatsappLabel.textContent = "Consultar por WhatsApp";
   }
 
-  // Sincronizar botones en Favoritos y Menú
-  renderFavorites();
-  renderMenu();
+  renderAllGroups();
 }
 
 function mutateCart(itemId, action) {
@@ -711,10 +922,11 @@ function sendOrderViaWhatsApp() {
   const { total, lines } = getCartSummary();
 
   if (lines.length === 0) {
-    const url = buildWhatsAppUrl(
-      `¡Hola ${CAFE_CONFIG.fullName}! Quisiera hacer un pedido.`
+    window.open(
+      buildWhatsAppUrl(`¡Hola ${CAFE_CONFIG.fullName}! Quisiera hacer un pedido.`),
+      "_blank",
+      "noopener,noreferrer"
     );
-    window.open(url, "_blank", "noopener,noreferrer");
     return;
   }
 
@@ -722,10 +934,7 @@ function sendOrderViaWhatsApp() {
   const notes = el.customerNotes.value.trim();
 
   const itemLines = lines
-    .map(
-      ({ item, qty, subtotal }) =>
-        `• ${qty}x ${item.name} (${formatPrice(subtotal)})`
-    )
+    .map(({ item, qty, subtotal }) => `• ${qty}x ${item.name} (${formatPrice(subtotal)})`)
     .join("\n");
 
   const parts = [
@@ -736,12 +945,10 @@ function sendOrderViaWhatsApp() {
     `Total estimado: ${formatPrice(total)}`,
     `Modalidad: ${state.deliveryMode}`,
   ];
-
   if (name) parts.push(`Nombre: ${name}`);
   if (notes) parts.push(`Notas: ${notes}`);
 
-  const url = buildWhatsAppUrl(parts.join("\n"));
-  window.open(url, "_blank", "noopener,noreferrer");
+  window.open(buildWhatsAppUrl(parts.join("\n")), "_blank", "noopener,noreferrer");
 }
 
 /* =========================================================
@@ -770,193 +977,79 @@ function closeMobileNav() {
   }, 300);
 }
 
-/* =========================================================
-   Mapa interactivo (Leaflet + CartoDB Voyager con fallback SVG)
-   ========================================================= */
-function initMap() {
-  if (!el.cafeMap || typeof window.L === "undefined") return;
-
-  try {
-    const { lat, lng } = CAFE_CONFIG.coordinates;
-    const map = window.L.map(el.cafeMap, {
-      center: [lat, lng],
-      zoom: 16,
-      scrollWheelZoom: false,
-      zoomControl: true,
-    });
-
-    const tiles = window.L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-      }
-    );
-
-    let tilesLoaded = 0;
-    tiles.on("tileload", () => {
-      tilesLoaded += 1;
-      if (tilesLoaded >= 1) {
-        el.cafeMap.classList.add("is-ready");
-      }
-    });
-    tiles.addTo(map);
-
-    const icon = window.L.divIcon({
-      className: "",
-      html: `<div class="bruma-map-marker" aria-hidden="true">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 14C7 17.866 10.134 21 14 21C17.866 21 21 17.866 21 14V11.5H7V14Z"/>
-          <path d="M21 13H22.2C23.6 13 24.7 14 24.7 15.3C24.7 16.6 23.6 17.6 22.2 17.6H20.4"/>
-          <path d="M11.5 8.2C11.5 7 12.4 6.2 12.4 5M16 8.2C16 7 16.9 6.2 16.9 5"/>
-        </svg>
-      </div>`,
-      iconSize: [38, 38],
-      iconAnchor: [19, 19],
-      popupAnchor: [0, -18],
-    });
-
-    const marker = window.L.marker([lat, lng], { icon }).addTo(map);
-    marker.bindPopup(
-      `<strong>${escapeHtml(CAFE_CONFIG.fullName)}</strong>${escapeHtml(CAFE_CONFIG.address)}`
-    );
-
-    window.setTimeout(() => {
-      map.invalidateSize();
-    }, 300);
-  } catch {
-    // Mantiene el mapa vectorial editorial de respaldo
-  }
-}
-
 function setupScrollEffects() {
-  const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
-  const spySections = ["favoritos", "menu", "nosotros", "horarios"]
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-
-  let ticking = false;
-  const updateOnScroll = () => {
-    const y = window.scrollY;
-    el.header.classList.toggle("is-scrolled", y > 40);
-
-    // Determinar sección activa con precisión
-    const atBottom =
-      window.innerHeight + y >= document.documentElement.scrollHeight - 40;
-    let activeId = "";
-    if (atBottom) {
-      activeId = "ubicacion";
-    } else {
-      const markerY = 160;
-      for (const sec of spySections) {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= markerY) {
-          activeId = sec.id;
-        }
-      }
-    }
-
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href");
-      const matches =
-        href === `#${activeId}` ||
-        (activeId === "horarios" && href === "#horarios");
-      link.classList.toggle("is-active", matches);
-    });
-    ticking = false;
+  const updateHeader = () => {
+    el.header.classList.toggle("is-scrolled", window.scrollY > 36);
   };
-
-  updateOnScroll();
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(updateOnScroll);
-    },
-    { passive: true }
-  );
-
-  if ("IntersectionObserver" in window) {
-    // Reveal suave de bloques editoriales
-    const reveals = document.querySelectorAll(".reveal:not(.is-visible)");
-    const revealObs = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1 }
-    );
-    reveals.forEach((node) => revealObs.observe(node));
-  } else {
-    document.querySelectorAll(".reveal").forEach((node) => {
-      node.classList.add("is-visible");
-    });
-  }
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
 }
 
 /* =========================================================
    Eventos
    ========================================================= */
 function bindEvents() {
-  // Delegación global para botones agregar/sumar/restar/quitar
+  // Delegación global: agregar/sumar/restar/quitar productos
   document.addEventListener("click", (event) => {
     const actionBtn = event.target.closest("[data-action][data-id]");
-    if (!actionBtn) return;
-    mutateCart(actionBtn.dataset.id, actionBtn.dataset.action);
-  });
-
-  // Categorías
-  el.categoryFilters.addEventListener("click", (event) => {
-    const tab = event.target.closest("[data-category]");
-    if (!tab) return;
-    state.category = tab.dataset.category;
-    renderCategoryTabs();
-    renderMenu();
-  });
-
-  // Etiquetas dietéticas (toggle acumulable)
-  el.dietaryFilters.addEventListener("click", (event) => {
-    const chip = event.target.closest("[data-diet]");
-    if (!chip) return;
-    const tag = chip.dataset.diet;
-    if (state.dietary.has(tag)) {
-      state.dietary.delete(tag);
-      chip.classList.remove("is-active");
-      chip.setAttribute("aria-pressed", "false");
-    } else {
-      state.dietary.add(tag);
-      chip.classList.add("is-active");
-      chip.setAttribute("aria-pressed", "true");
+    if (actionBtn) {
+      mutateCart(actionBtn.dataset.id, actionBtn.dataset.action);
+      return;
     }
-    renderMenu();
+
+    const gotoBtn = event.target.closest("[data-goto-tab]");
+    if (gotoBtn) {
+      const targetTab = gotoBtn.dataset.gotoTab;
+      if (el.mobileNav.classList.contains("is-open")) closeMobileNav();
+      if (el.drawer.classList.contains("is-open")) closeOrderDrawer();
+      activateTab(targetTab, { scrollToTabs: true });
+      return;
+    }
+
+    const clearDietBtn = event.target.closest("[data-clear-diet]");
+    if (clearDietBtn) {
+      state.dietary.clear();
+      syncDietaryChipsUI();
+      renderAllGroups();
+    }
   });
 
-  el.clearFiltersBtn.addEventListener("click", resetFilters);
-  el.emptyResetBtn.addEventListener("click", resetFilters);
+  // Clic y teclado en la barra de 4 pestañas
+  el.tabButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      activateTab(btn.dataset.tab);
+    });
+    btn.addEventListener("keydown", (event) => {
+      let nextIdx = -1;
+      if (event.key === "ArrowRight") nextIdx = (idx + 1) % el.tabButtons.length;
+      else if (event.key === "ArrowLeft")
+        nextIdx = (idx - 1 + el.tabButtons.length) % el.tabButtons.length;
+      else if (event.key === "Home") nextIdx = 0;
+      else if (event.key === "End") nextIdx = el.tabButtons.length - 1;
+      if (nextIdx >= 0) {
+        event.preventDefault();
+        activateTab(el.tabButtons[nextIdx].dataset.tab, { focusTab: true });
+      }
+    });
+  });
 
-  // Copiar dirección
-  el.copyAddressBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(CAFE_CONFIG.address);
-      showToast("Dirección copiada al portapapeles");
-    } catch {
-      showToast(CAFE_CONFIG.address);
-    }
+  // Etiquetas dietéticas sincronizadas en las 3 pestañas de carta
+  document.querySelectorAll(".diet-chip[data-diet]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const tag = chip.dataset.diet;
+      if (state.dietary.has(tag)) state.dietary.delete(tag);
+      else state.dietary.add(tag);
+      syncDietaryChipsUI();
+      renderAllGroups();
+    });
   });
 
   // Drawer de pedido
   el.headerOrderBtn.addEventListener("click", openOrderDrawer);
   el.drawerClose.addEventListener("click", closeOrderDrawer);
   el.drawerBackdrop.addEventListener("click", closeOrderDrawer);
-  el.drawerBrowseBtn.addEventListener("click", closeOrderDrawer);
   el.sendWhatsappOrder.addEventListener("click", sendOrderViaWhatsApp);
 
-  // Modalidad de entrega dentro del drawer
   document.querySelectorAll("[data-delivery]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.deliveryMode = btn.dataset.delivery;
@@ -974,10 +1067,11 @@ function bindEvents() {
     if (count > 0) {
       openOrderDrawer();
     } else {
-      const url = buildWhatsAppUrl(
-        `¡Hola ${CAFE_CONFIG.fullName}! Quisiera hacer un pedido.`
+      window.open(
+        buildWhatsAppUrl(`¡Hola ${CAFE_CONFIG.fullName}! Quisiera hacer un pedido.`),
+        "_blank",
+        "noopener,noreferrer"
       );
-      window.open(url, "_blank", "noopener,noreferrer");
     }
   });
 
@@ -985,9 +1079,6 @@ function bindEvents() {
   el.menuToggle.addEventListener("click", openMobileNav);
   el.mobileNavClose.addEventListener("click", closeMobileNav);
   el.mobileNavBackdrop.addEventListener("click", closeMobileNav);
-  el.mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMobileNav);
-  });
 
   // Cerrar con Escape
   document.addEventListener("keydown", (event) => {
@@ -1001,10 +1092,9 @@ function bindEvents() {
    Inicialización
    ========================================================= */
 hydrateBrand();
-renderHoursAndStatus();
-renderFavorites();
-renderCategoryTabs();
-renderMenu();
+renderStatus();
+renderAllGroups();
+initReservationForm();
 bindEvents();
 setupScrollEffects();
-initMap();
+activateTab("cafe");

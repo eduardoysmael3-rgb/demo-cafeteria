@@ -1,28 +1,19 @@
 # Bruma Café — Café de Especialidad
 
-Landing page moderna, cálida y responsiva para una cafetería de especialidad, desarrollada con HTML, CSS y JavaScript sin dependencias de compilación.
+Landing page moderna, cálida, compacta y responsiva para una cafetería de especialidad, desarrollada con HTML, CSS y JavaScript sin dependencias de compilación.
 
 ## Características
 
 - **Paleta y tipografía:** crema (`#F8F5F0`), café oscuro (`#2C1E16`) y acento caramelo (`#C87D55`), combinando **Playfair Display** e **Inter**.
-- **Navegación fija** con cambio de estilo al desplazarse, scrollspy por sección y menú móvil deslizable.
-- **Hero** a pantalla completa con fotografía editorial, estado de apertura en vivo y llamadas a la acción.
-- **Favoritos de la casa** en tarjetas con fotografía, etiquetas dietéticas y acción rápida para sumar al pedido.
-- **Menú interactivo** (18 productos) con filtros combinables por categoría (*Café*, *Fríos*, *Pastelería*, *Salados*) y etiquetas dietéticas (*Vegano*, *Sin Gluten*).
-- **Sobre nosotros** y franja de orígenes de temporada.
-- **Horarios y ubicación** con indicador en vivo (*Abierto ahora* / *Cerrado*), copia rápida de dirección y mapa interactivo con **Leaflet + OpenStreetMap** (con respaldo SVG para uso sin conexión).
+- **Navegación compacta en 4 pestañas** con transición suave (*fade-in*) y desplazamiento horizontal en móvil:
+  1. **Café** (activa por defecto): cafés calientes, filtrados manuales y cafés fríos.
+  2. **Otras Bebidas:** matcha, chai, limonada botánica y jugo prensado (sin café).
+  3. **Postres:** pastelería, cookies, budines y tartas (más un desplegable opcional para los salados).
+  4. **Reservar Mesa:** formulario limpio con nombre, cantidad de personas, fecha, hora y confirmación lista para enviar por WhatsApp.
+- **Filtros dietéticos** combinables (*Vegano*, *Sin Gluten*) en las pestañas de carta.
 - **Pedidos por WhatsApp** mediante botón flotante y panel lateral (*drawer*) con cantidades, modalidad de entrega, notas y mensaje prearmado.
+- **Horarios y enlace directo a Google Maps** en el pie de página compacto.
 
 ## Personalización rápida
 
-Editá el objeto `CAFE_CONFIG` y el arreglo `MENU_ITEMS` en [`script.js`](script.js) para actualizar:
-
-- Nombre comercial y tagline
-- Número de WhatsApp y datos de contacto
-- Dirección y coordenadas del mapa
-- Horarios de atención
-- Productos, precios y etiquetas dietéticas
-
-## Uso local
-
-Abrí `index.html` directamente en cualquier navegador moderno o serví la carpeta con un servidor estático local.
+Editá el objeto `CAFE_CONFIG` y el arreglo `MENU_ITEMS` en [`script.js`](script.js) para actualizar nombre, WhatsApp, dirección, horarios, productos, precios y etiquetas.

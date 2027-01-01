@@ -6,7 +6,7 @@
     <title>Bruma Café — Café de Especialidad</title>
     <meta
       name="description"
-      content="Bruma Café: café de especialidad tostado en pequeños lotes, métodos filtrados, pastelería de masa madre y opciones veganas y sin gluten. Pedí por WhatsApp."
+      content="Bruma Café: café de especialidad tostado en pequeños lotes, otras bebidas artesanales, postres recién horneados y reserva de mesa online."
     />
     <meta name="theme-color" content="#2C1E16" />
 
@@ -18,17 +18,10 @@
       rel="stylesheet"
     />
 
-    <!-- Leaflet (mapa interactivo sin problemas de iframe cross-origin) -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      crossorigin=""
-    />
-
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <a class="skip-link" href="#experiencia">Saltar al menú y reservas</a>
 
     <!-- Barra de navegación fija -->
     <header class="site-header" id="site-header">
@@ -68,12 +61,11 @@
           </span>
         </a>
 
-        <nav class="main-nav" aria-label="Navegación principal">
-          <a href="#favoritos">Favoritos</a>
-          <a href="#menu">Menú</a>
-          <a href="#nosotros">Nosotros</a>
-          <a href="#horarios">Horarios</a>
-          <a href="#ubicacion">Ubicación</a>
+        <nav class="main-nav" aria-label="Secciones principales">
+          <button type="button" class="nav-tab-link is-active" data-goto-tab="cafe">Café</button>
+          <button type="button" class="nav-tab-link" data-goto-tab="otras-bebidas">Otras Bebidas</button>
+          <button type="button" class="nav-tab-link" data-goto-tab="postres">Postres</button>
+          <button type="button" class="nav-tab-link" data-goto-tab="reservar">Reservar Mesa</button>
         </nav>
 
         <div class="header-actions">
@@ -93,15 +85,13 @@
             <span class="order-badge" id="header-order-badge" hidden>0</span>
           </button>
 
-          <a
-            href="#menu"
+          <button
+            type="button"
             class="btn btn-sm btn-header-cta"
-            data-whatsapp-direct
-            target="_blank"
-            rel="noopener noreferrer"
+            data-goto-tab="reservar"
           >
-            Pedir ahora
-          </a>
+            Reservar
+          </button>
 
           <button
             type="button"
@@ -130,16 +120,15 @@
         </button>
       </div>
       <nav class="mobile-nav-links" aria-label="Enlaces principales móvil">
-        <a href="#favoritos">Favoritos de la casa</a>
-        <a href="#menu">Menú interactivo</a>
-        <a href="#nosotros">Sobre nosotros</a>
-        <a href="#horarios">Horarios</a>
-        <a href="#ubicacion">Ubicación</a>
+        <button type="button" data-goto-tab="cafe">Café</button>
+        <button type="button" data-goto-tab="otras-bebidas">Otras Bebidas</button>
+        <button type="button" data-goto-tab="postres">Postres</button>
+        <button type="button" data-goto-tab="reservar">Reservar Mesa</button>
       </nav>
       <div class="mobile-nav-footer">
         <p class="mobile-nav-status" id="mobile-status-text">Abierto hoy · 08:00 – 20:00</p>
         <a
-          href="#menu"
+          href="#experiencia"
           class="btn btn-caramel btn-full"
           data-whatsapp-direct
           target="_blank"
@@ -151,7 +140,7 @@
     </aside>
 
     <main id="contenido">
-      <!-- Sección Hero -->
+      <!-- Hero compacto editorial -->
       <section class="hero" id="inicio" aria-label="Presentación principal">
         <div class="hero-media" aria-hidden="true">
           <img
@@ -175,119 +164,152 @@
               El ritual de cada mañana, <em>servido</em> a fuego lento.
             </h1>
             <p class="hero-lead">
-              Granos de origen único tostados cada semana, extracciones cuidadas al
-              detalle y pastelería de masa madre recién salida del horno.
+              Elegí tu café, explorá nuestras bebidas y postres o reservá tu mesa en segundos.
             </p>
             <div class="hero-actions">
-              <a href="#menu" class="btn btn-caramel btn-lg">
-                <span>Explorar el menú</span>
+              <button type="button" class="btn btn-caramel btn-lg" data-goto-tab="cafe">
+                <span>Ver la carta</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
+                  <path d="M12 5v14M6 13l6 6 6-6" />
                 </svg>
-              </a>
-              <a
-                href="#ubicacion"
-                class="btn btn-outline-light btn-lg"
-                data-whatsapp-direct
-                target="_blank"
-                rel="noopener noreferrer"
+              </button>
+              <button type="button" class="btn btn-outline-light btn-lg" data-goto-tab="reservar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M16 3v4M8 3v4M3 10h18" />
+                </svg>
+                <span>Reservar mesa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-status-strip">
+            <span class="status-inline">
+              <span class="status-inline-dot" id="hero-status-dot" aria-hidden="true"></span>
+              <span id="hero-open-status">Hoy · 08:00 – 20:00</span>
+            </span>
+            <span class="hero-status-sep" aria-hidden="true">·</span>
+            <span data-cafe-address>Gurruchaga 1742, Palermo Viejo, CABA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra de 4 pestañas + contenido activo -->
+      <section class="experience-section" id="experiencia" aria-label="Carta y reservas">
+        <div class="tab-bar-sticky" id="tab-bar-sticky">
+          <div class="container">
+            <div
+              class="primary-tabs"
+              role="tablist"
+              aria-label="Categorías principales de Bruma Café"
+            >
+              <button
+                type="button"
+                role="tab"
+                class="primary-tab is-active"
+                id="tab-cafe"
+                data-tab="cafe"
+                aria-selected="true"
+                aria-controls="panel-cafe"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                  <path d="M5 10h12v4a6 6 0 0 1-12 0v-4Z" />
+                  <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17" />
+                  <path d="M4 20h14" />
+                  <path d="M9 6.5c0-1 .8-1.5.8-2.5M13 6.5c0-1 .8-1.5.8-2.5" />
                 </svg>
-                <span>Pedir por WhatsApp</span>
-              </a>
-            </div>
-          </div>
+                <span>Café</span>
+                <span class="tab-count" id="count-cafe">8</span>
+              </button>
 
-          <div class="hero-meta">
-            <div class="hero-meta-item">
-              <span class="meta-label">Origen de temporada</span>
-              <span class="meta-value">Colombia · Huila, lavado</span>
+              <button
+                type="button"
+                role="tab"
+                class="primary-tab"
+                id="tab-otras-bebidas"
+                data-tab="otras-bebidas"
+                aria-selected="false"
+                aria-controls="panel-otras-bebidas"
+                tabindex="-1"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 8h10l-1 12H8L7 8Z" />
+                  <path d="M12 8l2-4h3" />
+                  <path d="M8 13h8" />
+                </svg>
+                <span>Otras Bebidas</span>
+                <span class="tab-count" id="count-otras-bebidas">4</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="primary-tab"
+                id="tab-postres"
+                data-tab="postres"
+                aria-selected="false"
+                aria-controls="panel-postres"
+                tabindex="-1"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 13h16v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6Z" />
+                  <path d="M4 13c0-3.2 3.2-5 8-5s8 1.8 8 5" />
+                  <path d="M12 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" />
+                </svg>
+                <span>Postres</span>
+                <span class="tab-count" id="count-postres">5</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="primary-tab"
+                id="tab-reservar"
+                data-tab="reservar"
+                aria-selected="false"
+                aria-controls="panel-reservar"
+                tabindex="-1"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M16 3v4M8 3v4M3 10h18" />
+                  <path d="M9 15l2 2 4-4" />
+                </svg>
+                <span>Reservar Mesa</span>
+              </button>
             </div>
-            <div class="hero-meta-item">
-              <span class="meta-label">Estado de barra</span>
-              <span class="meta-value" id="hero-open-status">Hoy · 08:00 – 20:00</span>
-            </div>
-            <a href="#favoritos" class="hero-scroll" aria-label="Bajar a Favoritos de la casa">
-              <span>Descubrir</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </a>
           </div>
         </div>
-      </section>
 
-      <!-- Sección Favoritos de la casa -->
-      <section class="section section-cream" id="favoritos" aria-labelledby="favoritos-heading">
-        <div class="container">
-          <div class="section-header section-header-split reveal">
-            <div>
-              <p class="eyebrow">
-                <span class="eyebrow-line" aria-hidden="true"></span>
-                <span>Favoritos de la casa</span>
-              </p>
-              <h2 class="section-title" id="favoritos-heading">
-                Lo que siempre <em>vuelve</em> a la mesa
-              </h2>
-            </div>
-            <a href="#menu" class="text-link">
-              <span>Ver carta completa</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </div>
-
-          <div class="favorites-grid" id="favorites-grid">
-            <!-- Renderizado dinámicamente desde script.js con fallback limpio -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Sección Menú interactivo -->
-      <section class="section section-sand" id="menu" aria-labelledby="menu-heading">
-        <div class="container">
-          <div class="section-header section-header-center reveal">
-            <p class="eyebrow eyebrow-center">
-              <span class="eyebrow-line" aria-hidden="true"></span>
-              <span>Nuestra carta</span>
-              <span class="eyebrow-line" aria-hidden="true"></span>
-            </p>
-            <h2 class="section-title" id="menu-heading">Menú de <em>estación</em></h2>
-            <p class="section-subtitle">
-              Filtrá por categoría o preferencia dietética y armá tu pedido para retirar
-              en barra o recibir por WhatsApp.
-            </p>
-          </div>
-
-          <div class="menu-controls reveal" role="region" aria-label="Filtros del menú">
-            <div class="filter-row">
-              <div class="category-tabs" id="category-filters" role="group" aria-label="Filtrar por categoría">
-                <!-- Categorías generadas dinámicamente -->
+        <div class="container panels-wrap">
+          <!-- Panel 1: Café -->
+          <div
+            role="tabpanel"
+            id="panel-cafe"
+            aria-labelledby="tab-cafe"
+            class="tab-panel is-active"
+          >
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">
+                  <span class="eyebrow-line" aria-hidden="true"></span>
+                  <span>Barra de especialidad</span>
+                </p>
+                <h2 class="panel-title">Nuestros <em>cafés</em></h2>
+                <p class="panel-subtitle">
+                  Espressos, filtrados manuales y cafés fríos preparados con granos de origen
+                  único tostados cada semana.
+                </p>
               </div>
-
-              <div class="dietary-filters" id="dietary-filters" role="group" aria-label="Filtrar por etiquetas dietéticas">
-                <button
-                  type="button"
-                  class="diet-chip"
-                  data-diet="Vegano"
-                  aria-pressed="false"
-                >
+              <div class="dietary-filters" data-diet-group="cafe" role="group" aria-label="Filtrar cafés por etiqueta dietética">
+                <button type="button" class="diet-chip" data-diet="Vegano" aria-pressed="false">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M16.5 3.5C11 3.5 5 6.5 4.2 13.8C4 15.1 4.9 16 6.2 15.8C13.5 15 16.5 9 16.5 3.5Z" />
                     <path d="M4.8 15.2L11.5 8.5" />
                   </svg>
                   <span>Vegano</span>
                 </button>
-
-                <button
-                  type="button"
-                  class="diet-chip"
-                  data-diet="Sin Gluten"
-                  aria-pressed="false"
-                >
+                <button type="button" class="diet-chip" data-diet="Sin Gluten" aria-pressed="false">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M10 17V5" />
                     <path d="M10 9.5C8 9.5 6.8 8.3 6.8 6.5C8.6 6.5 10 7.7 10 9.5Z" />
@@ -299,278 +321,248 @@
               </div>
             </div>
 
-            <div class="filter-meta">
-              <p class="results-count" id="menu-results-count" aria-live="polite">
-                Mostrando 18 productos
-              </p>
-              <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden>
-                Limpiar filtros
+            <div class="featured-strip" id="featured-cafe"></div>
+            <div class="menu-grid" id="list-cafe" aria-live="polite"></div>
+            <div class="panel-empty" id="empty-cafe" hidden>
+              <p>No hay cafés que coincidan con los filtros seleccionados.</p>
+              <button type="button" class="btn btn-outline-dark btn-sm" data-clear-diet>
+                Mostrar todos los cafés
               </button>
             </div>
           </div>
 
-          <div class="menu-grid" id="menu-grid" aria-live="polite">
-            <!-- Tarjetas del menú generadas dinámicamente -->
-          </div>
-
-          <div class="menu-empty" id="menu-empty" hidden>
-            <p class="menu-empty-title">No encontramos opciones con esa combinación.</p>
-            <p class="menu-empty-copy">
-              Probá quitar alguna etiqueta dietética o volver a ver toda la carta.
-            </p>
-            <button type="button" class="btn btn-dark" id="empty-reset-btn">
-              Ver todo el menú
-            </button>
-          </div>
-
-          <p class="menu-footnote">
-            Leches vegetales de avena y almendra disponibles sin costo adicional en todas las
-            bebidas con espresso. Elaboración artesanal en cocina compartida: consultanos si
-            necesitás cuidados especiales por celiaquía.
-          </p>
-        </div>
-      </section>
-
-      <!-- Sección Sobre nosotros -->
-      <section class="section section-cream" id="nosotros" aria-labelledby="nosotros-heading">
-        <div class="container about-grid">
-          <div class="about-media reveal">
-            <div class="about-image-frame">
-              <img
-                src="assets/about-roastery.jpg"
-                alt="Barista preparando un café filtrado V60 en Bruma Café con tetera cuello de cisne"
-                width="1200"
-                height="900"
-                loading="lazy"
-              />
-            </div>
-            <div class="about-caption-card">
-              <span class="caption-kicker">Desde 2019</span>
-              <p class="caption-text">
-                Tostamos en micro-lotes cada martes para servir la taza en su punto justo de
-                dulzor.
-              </p>
-            </div>
-          </div>
-
-          <div class="about-copy reveal">
-            <p class="eyebrow">
-              <span class="eyebrow-line" aria-hidden="true"></span>
-              <span>Sobre nosotros</span>
-            </p>
-            <h2 class="section-title" id="nosotros-heading">
-              Menos apuro, <em>mejor café</em>
-            </h2>
-            <p class="body-lead">
-              Nacimos como un pequeño refugio de barrio con una idea simple: respetar el
-              recorrido del grano desde la finca hasta la mesa.
-            </p>
-            <p class="body-text">
-              Trabajamos en relación directa con productores de Latinoamérica y África,
-              calibramos nuestra agua para resaltar cada nota aromática y horneamos panes y
-              laminados de masa madre cada madrugada. Queremos que te sientes sin prisa, con
-              luz natural y una taza honesta entre las manos.
-            </p>
-
-            <dl class="about-metrics">
-              <div class="metric-item">
-                <dt class="metric-value">100%</dt>
-                <dd class="metric-label">Arábica de origen trazable</dd>
+          <!-- Panel 2: Otras Bebidas -->
+          <div
+            role="tabpanel"
+            id="panel-otras-bebidas"
+            aria-labelledby="tab-otras-bebidas"
+            class="tab-panel"
+            hidden
+          >
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">
+                  <span class="eyebrow-line" aria-hidden="true"></span>
+                  <span>Sin café</span>
+                </p>
+                <h2 class="panel-title">Otras <em>bebidas</em></h2>
+                <p class="panel-subtitle">
+                  Tés ceremoniales, infusiones especiadas, limonadas botánicas y jugos
+                  prensados al momento.
+                </p>
               </div>
-              <div class="metric-item">
-                <dt class="metric-value">48 hs</dt>
-                <dd class="metric-label">Máximo desde el tueste a barra</dd>
-              </div>
-              <div class="metric-item">
-                <dt class="metric-value">Diario</dt>
-                <dd class="metric-label">Masa madre horneada en casa</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <!-- Franja oscura editorial: Orígenes de temporada -->
-      <section class="origins-band" aria-labelledby="origins-heading">
-        <div class="container">
-          <div class="origins-head reveal">
-            <p class="eyebrow eyebrow-light">
-              <span class="eyebrow-line" aria-hidden="true"></span>
-              <span>En tolva esta semana</span>
-            </p>
-            <h2 class="origins-title" id="origins-heading">
-              Tres orígenes para descubrir en <em>espresso</em> o filtrado
-            </h2>
-          </div>
-
-          <div class="origins-grid">
-            <article class="origin-item reveal">
-              <span class="origin-meta">Lavado · 1.750 msnm</span>
-              <h3 class="origin-name">Colombia · Huila</h3>
-              <p class="origin-notes">Cacao amargo, caramelo tostado y ciruela madura.</p>
-            </article>
-            <article class="origin-item reveal">
-              <span class="origin-meta">Natural · 1.980 msnm</span>
-              <h3 class="origin-name">Etiopía · Yirgacheffe</h3>
-              <p class="origin-notes">Flor de jazmín, durazno blanco y miel de azahar.</p>
-            </article>
-            <article class="origin-item reveal">
-              <span class="origin-meta">Honey · 1.620 msnm</span>
-              <h3 class="origin-name">Guatemala · Antigua</h3>
-              <p class="origin-notes">Avellana dulce, naranja confitada y final sedoso.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Sección Horarios y Ubicación -->
-      <section class="section section-cream" id="horarios" aria-labelledby="visit-heading">
-        <div class="container visit-grid">
-          <div class="visit-info reveal">
-            <p class="eyebrow">
-              <span class="eyebrow-line" aria-hidden="true"></span>
-              <span>Visitanos</span>
-            </p>
-            <h2 class="section-title" id="visit-heading">
-              Horarios y <em>ubicación</em>
-            </h2>
-            <p class="body-text visit-intro">
-              Te esperamos con mesas soleadas, enchufes en barra lateral y café recién
-              molido para llevar a casa.
-            </p>
-
-            <div class="status-pill" id="live-status-pill" aria-live="polite">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="live-status-text">Abierto ahora · Cierra 20:00</span>
-            </div>
-
-            <div class="hours-list" id="hours-list">
-              <!-- Filas de horarios generadas dinámicamente -->
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-row">
-                <span class="contact-label">Dirección</span>
-                <div class="contact-value-group">
-                  <span class="contact-value" data-cafe-address>
-                    Gurruchaga 1742, Palermo Viejo, CABA
-                  </span>
-                  <button type="button" class="copy-btn" id="copy-address-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="9" y="9" width="11" height="11" rx="2" />
-                      <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
-                    </svg>
-                    <span>Copiar</span>
-                  </button>
-                </div>
-              </div>
-              <div class="contact-row">
-                <span class="contact-label">WhatsApp</span>
-                <a
-                  href="#menu"
-                  class="contact-value contact-link"
-                  data-whatsapp-direct
-                  data-cafe-phone-display
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  +54 9 11 0000-0000
-                </a>
-              </div>
-              <div class="contact-row">
-                <span class="contact-label">Correo</span>
-                <a href="mailto:hola@brumacafe.com" class="contact-value contact-link" data-cafe-email>
-                  hola@brumacafe.com
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="map-column reveal" id="ubicacion">
-            <div class="map-card">
-              <div class="map-frame-wrap">
-                <div class="map-fallback" id="map-fallback" aria-hidden="true">
-                  <svg class="map-illustration" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="640" height="480" fill="#efe7db" />
-                    <!-- Manzanas cálidas -->
-                    <rect x="28" y="34" width="128" height="96" rx="6" fill="#e5dacb" />
-                    <rect x="178" y="34" width="142" height="96" rx="6" fill="#e5dacb" />
-                    <rect x="342" y="34" width="136" height="96" rx="6" fill="#e5dacb" />
-                    <rect x="500" y="34" width="112" height="96" rx="6" fill="#e5dacb" />
-                    <rect x="28" y="156" width="128" height="122" rx="6" fill="#e5dacb" />
-                    <rect x="178" y="156" width="142" height="122" rx="6" fill="#e5dacb" />
-                    <rect x="342" y="156" width="136" height="122" rx="6" fill="#dce5d6" />
-                    <rect x="500" y="156" width="112" height="122" rx="6" fill="#e5dacb" />
-                    <rect x="28" y="304" width="128" height="142" rx="6" fill="#e5dacb" />
-                    <rect x="178" y="304" width="142" height="142" rx="6" fill="#e5dacb" />
-                    <rect x="342" y="304" width="136" height="142" rx="6" fill="#e5dacb" />
-                    <rect x="500" y="304" width="112" height="142" rx="6" fill="#e5dacb" />
-                    <!-- Calles principales -->
-                    <path d="M0 143H640" stroke="#fcfaf7" stroke-width="18" />
-                    <path d="M0 291H640" stroke="#fcfaf7" stroke-width="20" />
-                    <path d="M167 0V480" stroke="#fcfaf7" stroke-width="16" />
-                    <path d="M331 0V480" stroke="#fcfaf7" stroke-width="18" />
-                    <path d="M489 0V480" stroke="#fcfaf7" stroke-width="16" />
-                    <!-- Calle Gurruchaga destacada -->
-                    <path d="M0 291H640" stroke="#d8b49b" stroke-width="4" stroke-dasharray="10 8" opacity="0.7" />
-                    <!-- Plaza Serrano -->
-                    <circle cx="410" cy="217" r="32" fill="#c9d7c0" />
-                    <text x="410" y="221" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#466144">Plaza Serrano</text>
-                    <!-- Nombres de calles -->
-                    <text x="88" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#6f5a4b">GURRUCHAGA</text>
-                    <text x="250" y="147" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" letter-spacing="1" fill="#826c5d">ARMENIA</text>
-                    <text x="167" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" letter-spacing="1" fill="#826c5d" transform="rotate(-90 167 88)">HONDURAS</text>
-                    <text x="331" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" letter-spacing="1" fill="#826c5d" transform="rotate(-90 331 388)">SERRANO</text>
+              <div class="dietary-filters" data-diet-group="otras-bebidas" role="group" aria-label="Filtrar otras bebidas por etiqueta dietética">
+                <button type="button" class="diet-chip" data-diet="Vegano" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16.5 3.5C11 3.5 5 6.5 4.2 13.8C4 15.1 4.9 16 6.2 15.8C13.5 15 16.5 9 16.5 3.5Z" />
+                    <path d="M4.8 15.2L11.5 8.5" />
                   </svg>
-                  <div class="map-fallback-marker">
-                    <span class="map-fallback-pulse"></span>
-                    <span class="map-fallback-pin">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
-                        <circle cx="12" cy="11" r="2.2" />
+                  <span>Vegano</span>
+                </button>
+                <button type="button" class="diet-chip" data-diet="Sin Gluten" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17V5" />
+                    <path d="M10 9.5C8 9.5 6.8 8.3 6.8 6.5C8.6 6.5 10 7.7 10 9.5Z" />
+                    <path d="M10 13C12 13 13.2 11.8 13.2 10C11.4 10 10 11.2 10 13Z" />
+                    <path d="M4 4l12 12" />
+                  </svg>
+                  <span>Sin Gluten</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="menu-grid" id="list-otras-bebidas" aria-live="polite"></div>
+            <div class="panel-empty" id="empty-otras-bebidas" hidden>
+              <p>No hay bebidas que coincidan con los filtros seleccionados.</p>
+              <button type="button" class="btn btn-outline-dark btn-sm" data-clear-diet>
+                Mostrar todas las bebidas
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Postres -->
+          <div
+            role="tabpanel"
+            id="panel-postres"
+            aria-labelledby="tab-postres"
+            class="tab-panel"
+            hidden
+          >
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">
+                  <span class="eyebrow-line" aria-hidden="true"></span>
+                  <span>Panadería y dulces</span>
+                </p>
+                <h2 class="panel-title">Postres y <em>pastelería</em></h2>
+                <p class="panel-subtitle">
+                  Laminados de manteca, cookies, budines y tartas horneadas cada madrugada
+                  para acompañar tu taza.
+                </p>
+              </div>
+              <div class="dietary-filters" data-diet-group="postres" role="group" aria-label="Filtrar postres por etiqueta dietética">
+                <button type="button" class="diet-chip" data-diet="Vegano" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16.5 3.5C11 3.5 5 6.5 4.2 13.8C4 15.1 4.9 16 6.2 15.8C13.5 15 16.5 9 16.5 3.5Z" />
+                    <path d="M4.8 15.2L11.5 8.5" />
+                  </svg>
+                  <span>Vegano</span>
+                </button>
+                <button type="button" class="diet-chip" data-diet="Sin Gluten" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17V5" />
+                    <path d="M10 9.5C8 9.5 6.8 8.3 6.8 6.5C8.6 6.5 10 7.7 10 9.5Z" />
+                    <path d="M10 13C12 13 13.2 11.8 13.2 10C11.4 10 10 11.2 10 13Z" />
+                    <path d="M4 4l12 12" />
+                  </svg>
+                  <span>Sin Gluten</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="featured-strip featured-strip-single" id="featured-postres"></div>
+            <div class="menu-grid" id="list-postres" aria-live="polite"></div>
+            <div class="panel-empty" id="empty-postres" hidden>
+              <p>No hay postres que coincidan con los filtros seleccionados.</p>
+              <button type="button" class="btn btn-outline-dark btn-sm" data-clear-diet>
+                Mostrar todos los postres
+              </button>
+            </div>
+
+            <!-- Desplegable discreto para conservar los salados y su foto sin recargar la vista -->
+            <details class="salados-disclosure" id="salados-disclosure">
+              <summary class="salados-summary">
+                <span>¿Buscás algo salado para acompañar? Ver opciones saladas (4)</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 8l4 4 4-4" />
+                </svg>
+              </summary>
+              <div class="salados-content">
+                <div class="featured-strip featured-strip-single" id="featured-salados"></div>
+                <div class="menu-grid" id="list-salados"></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Panel 4: Reservar Mesa -->
+          <div
+            role="tabpanel"
+            id="panel-reservar"
+            aria-labelledby="tab-reservar"
+            class="tab-panel"
+            hidden
+          >
+            <div class="reserve-shell">
+              <div class="reserve-head">
+                <p class="eyebrow eyebrow-center">
+                  <span class="eyebrow-line" aria-hidden="true"></span>
+                  <span>Tu mesa te espera</span>
+                  <span class="eyebrow-line" aria-hidden="true"></span>
+                </p>
+                <h2 class="panel-title">Reservar <em>mesa</em></h2>
+                <p class="panel-subtitle">
+                  Completá los datos para guardar tu lugar en el salón o la terraza.
+                </p>
+              </div>
+
+              <div class="reserve-card">
+                <form id="reservation-form" novalidate>
+                  <div class="reserve-fields">
+                    <label class="form-field reserve-field-full">
+                      <span class="field-label">Nombre</span>
+                      <input
+                        type="text"
+                        id="res-name"
+                        name="name"
+                        placeholder="Ej. Sofía Martínez"
+                        autocomplete="name"
+                        required
+                      />
+                    </label>
+
+                    <label class="form-field">
+                      <span class="field-label">Cantidad de personas</span>
+                      <select id="res-guests" name="guests" required>
+                        <option value="1">1 persona</option>
+                        <option value="2" selected>2 personas</option>
+                        <option value="3">3 personas</option>
+                        <option value="4">4 personas</option>
+                        <option value="5">5 personas</option>
+                        <option value="6">6 personas</option>
+                        <option value="7">7 personas</option>
+                        <option value="8+">8 o más personas</option>
+                      </select>
+                    </label>
+
+                    <label class="form-field">
+                      <span class="field-label">Fecha</span>
+                      <input type="date" id="res-date" name="date" required />
+                    </label>
+
+                    <label class="form-field reserve-field-full">
+                      <span class="field-label">Hora</span>
+                      <select id="res-time" name="time" required></select>
+                    </label>
+                  </div>
+
+                  <p class="reserve-error" id="reserve-error" role="alert" hidden></p>
+
+                  <button type="submit" class="btn btn-caramel btn-lg btn-full reserve-submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12l5 5L20 7" />
+                    </svg>
+                    <span>Confirmar reserva</span>
+                  </button>
+
+                  <p class="reserve-hint" id="reserve-hours-hint">
+                    Lun – Vie 08:00 a 20:00 · Sáb 09:00 a 21:00 · Dom 09:30 a 19:30
+                  </p>
+                </form>
+
+                <!-- Confirmación visual tras enviar -->
+                <div class="reserve-confirmation" id="reserve-confirmation" hidden aria-live="polite">
+                  <div class="confirm-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12l5 5L20 7" />
+                    </svg>
+                  </div>
+                  <p class="confirm-code" id="confirm-code">Código #BRM-100</p>
+                  <h3 class="confirm-title">¡Reserva registrada!</h3>
+                  <p class="confirm-copy" id="confirm-summary"></p>
+                  <div class="confirm-actions">
+                    <a
+                      href="#panel-reservar"
+                      class="btn btn-whatsapp btn-full"
+                      id="confirm-whatsapp-btn"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.79 14.07c-.24.67-1.4 1.29-1.94 1.37-.5.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.02 1.27 2.31 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.69-.17 1.36Z" />
                       </svg>
-                    </span>
-                    <span class="map-fallback-label">Bruma Café · 1742</span>
+                      <span>Enviar por WhatsApp</span>
+                    </a>
+                    <button type="button" class="btn btn-outline-dark btn-full" id="reserve-new-btn">
+                      Hacer otra reserva
+                    </button>
                   </div>
                 </div>
-                <div
-                  id="cafe-map"
-                  class="cafe-map"
-                  role="region"
-                  aria-label="Mapa interactivo con la ubicación de Bruma Café en Palermo Viejo"
-                ></div>
-              </div>
-
-              <div class="map-footer">
-                <div>
-                  <p class="map-place" data-brand-fullname>Bruma Café</p>
-                  <p class="map-address-note">
-                    A dos cuadras de Plaza Serrano · Palermo Viejo
-                  </p>
-                </div>
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=-34.5889,-58.4265"
-                  class="btn btn-dark btn-sm"
-                  id="directions-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>Cómo llegar</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17L17 7M9 7h8v8" />
-                  </svg>
-                </a>
               </div>
             </div>
           </div>
+
+          <p class="menu-footnote" id="menu-footnote">
+            Leches vegetales de avena y almendra disponibles sin costo adicional en todas las
+            bebidas con espresso. Elaboración artesanal en cocina compartida.
+          </p>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer compacto -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-grid">
+        <div class="footer-compact">
           <div class="footer-brand-col">
             <a href="#inicio" class="brand brand-light">
               <span class="brand-mark" aria-hidden="true">
@@ -606,20 +598,6 @@
                 <span class="brand-sub" data-brand-tagline>Café de especialidad</span>
               </span>
             </a>
-            <p class="footer-tagline">
-              Un espacio tranquilo para disfrutar café tostado con honestidad, masa madre
-              tibia y buenos encuentros.
-            </p>
-          </div>
-
-          <div class="footer-col">
-            <h3 class="footer-heading">Explorar</h3>
-            <ul class="footer-links">
-              <li><a href="#favoritos">Favoritos de la casa</a></li>
-              <li><a href="#menu">Menú interactivo</a></li>
-              <li><a href="#nosotros">Sobre nosotros</a></li>
-              <li><a href="#ubicacion">Ubicación</a></li>
-            </ul>
           </div>
 
           <div class="footer-col">
@@ -632,12 +610,22 @@
           </div>
 
           <div class="footer-col">
-            <h3 class="footer-heading">Contacto</h3>
+            <h3 class="footer-heading">Ubicación y contacto</h3>
             <ul class="footer-links">
-              <li><span data-cafe-address>Gurruchaga 1742, Palermo Viejo</span></li>
+              <li><span data-cafe-address>Gurruchaga 1742, Palermo Viejo, CABA</span></li>
               <li>
                 <a
-                  href="#menu"
+                  href="https://www.google.com/maps/search/?api=1&query=-34.5889,-58.4265"
+                  id="directions-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cómo llegar →
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#experiencia"
                   data-whatsapp-direct
                   data-cafe-phone-display
                   target="_blank"
@@ -646,23 +634,13 @@
                   +54 9 11 0000-0000
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://instagram.com"
-                  data-cafe-instagram
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  @bruma.cafe
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
           <p>© <span id="current-year">2026</span> <span data-brand-fullname>Bruma Café</span>. Todos los derechos reservados.</p>
-          <p class="footer-note">Hecho a mano · Datos de contacto editables en <code>script.js</code></p>
+          <p class="footer-note">Datos editables en <code>script.js</code></p>
         </div>
       </div>
     </footer>
@@ -693,12 +671,12 @@
         <div class="drawer-empty" id="drawer-empty">
           <p class="drawer-empty-title">Todavía no agregaste productos.</p>
           <p class="drawer-empty-copy">
-            Elegí tus favoritos del menú o escribinos directamente por WhatsApp para
-            asesorarte.
+            Elegí tus favoritos desde Café, Otras Bebidas o Postres y envianos tu pedido
+            por WhatsApp.
           </p>
-          <a href="#menu" class="btn btn-outline-dark btn-sm" id="drawer-browse-btn">
-            Explorar menú
-          </a>
+          <button type="button" class="btn btn-outline-dark btn-sm" id="drawer-browse-btn" data-goto-tab="cafe">
+            Ver cafés
+          </button>
         </div>
 
         <ul class="cart-list" id="cart-list" hidden></ul>
@@ -770,11 +748,6 @@
     <!-- Notificación breve (toast) -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      crossorigin=""
-      defer
-    ></script>
     <script src="script.js" defer></script>
   </body>
 </html>
