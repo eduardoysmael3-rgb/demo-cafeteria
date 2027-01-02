@@ -61,11 +61,54 @@
           </span>
         </a>
 
-        <nav class="main-nav" aria-label="Secciones principales">
-          <button type="button" class="nav-tab-link is-active" data-goto-tab="cafe">Café</button>
-          <button type="button" class="nav-tab-link" data-goto-tab="otras-bebidas">Otras Bebidas</button>
-          <button type="button" class="nav-tab-link" data-goto-tab="postres">Postres</button>
-          <button type="button" class="nav-tab-link" data-goto-tab="reservar">Reservar Mesa</button>
+        <nav class="main-nav" role="tablist" aria-label="Categorías principales de Bruma Café">
+          <button
+            type="button"
+            role="tab"
+            class="nav-tab-link is-active"
+            id="tab-cafe"
+            data-tab="cafe"
+            aria-selected="true"
+            aria-controls="panel-cafe"
+          >
+            Café
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="nav-tab-link"
+            id="tab-otras-bebidas"
+            data-tab="otras-bebidas"
+            aria-selected="false"
+            aria-controls="panel-otras-bebidas"
+            tabindex="-1"
+          >
+            Otras Bebidas
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="nav-tab-link"
+            id="tab-postres"
+            data-tab="postres"
+            aria-selected="false"
+            aria-controls="panel-postres"
+            tabindex="-1"
+          >
+            Postres
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="nav-tab-link"
+            id="tab-reservar"
+            data-tab="reservar"
+            aria-selected="false"
+            aria-controls="panel-reservar"
+            tabindex="-1"
+          >
+            Reservar Mesa
+          </button>
         </nav>
 
         <div class="header-actions">
@@ -194,93 +237,8 @@
         </div>
       </section>
 
-      <!-- Barra de 4 pestañas + contenido activo -->
+      <!-- Contenido principal según la pestaña activa en la barra superior -->
       <section class="experience-section" id="experiencia" aria-label="Carta y reservas">
-        <div class="tab-bar-sticky" id="tab-bar-sticky">
-          <div class="container">
-            <div
-              class="primary-tabs"
-              role="tablist"
-              aria-label="Categorías principales de Bruma Café"
-            >
-              <button
-                type="button"
-                role="tab"
-                class="primary-tab is-active"
-                id="tab-cafe"
-                data-tab="cafe"
-                aria-selected="true"
-                aria-controls="panel-cafe"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 10h12v4a6 6 0 0 1-12 0v-4Z" />
-                  <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17" />
-                  <path d="M4 20h14" />
-                  <path d="M9 6.5c0-1 .8-1.5.8-2.5M13 6.5c0-1 .8-1.5.8-2.5" />
-                </svg>
-                <span>Café</span>
-                <span class="tab-count" id="count-cafe">8</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                class="primary-tab"
-                id="tab-otras-bebidas"
-                data-tab="otras-bebidas"
-                aria-selected="false"
-                aria-controls="panel-otras-bebidas"
-                tabindex="-1"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 8h10l-1 12H8L7 8Z" />
-                  <path d="M12 8l2-4h3" />
-                  <path d="M8 13h8" />
-                </svg>
-                <span>Otras Bebidas</span>
-                <span class="tab-count" id="count-otras-bebidas">4</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                class="primary-tab"
-                id="tab-postres"
-                data-tab="postres"
-                aria-selected="false"
-                aria-controls="panel-postres"
-                tabindex="-1"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 13h16v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6Z" />
-                  <path d="M4 13c0-3.2 3.2-5 8-5s8 1.8 8 5" />
-                  <path d="M12 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" />
-                </svg>
-                <span>Postres</span>
-                <span class="tab-count" id="count-postres">5</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                class="primary-tab"
-                id="tab-reservar"
-                data-tab="reservar"
-                aria-selected="false"
-                aria-controls="panel-reservar"
-                tabindex="-1"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M16 3v4M8 3v4M3 10h18" />
-                  <path d="M9 15l2 2 4-4" />
-                </svg>
-                <span>Reservar Mesa</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
         <div class="container panels-wrap">
           <!-- Panel 1: Café -->
           <div

@@ -342,14 +342,14 @@ const el = {
   heroOpenStatus: document.getElementById("hero-open-status"),
   heroStatusDot: document.getElementById("hero-status-dot"),
   experience: document.getElementById("experiencia"),
-  tabButtons: Array.from(document.querySelectorAll(".primary-tab")),
+  tabButtons: Array.from(document.querySelectorAll(".nav-tab-link")),
   tabPanels: {
     cafe: document.getElementById("panel-cafe"),
     "otras-bebidas": document.getElementById("panel-otras-bebidas"),
     postres: document.getElementById("panel-postres"),
     reservar: document.getElementById("panel-reservar"),
   },
-  navTabLinks: Array.from(document.querySelectorAll(".nav-tab-link")),
+  mobileTabLinks: Array.from(document.querySelectorAll(".mobile-nav-links button[data-goto-tab]")),
   listCafe: document.getElementById("list-cafe"),
   emptyCafe: document.getElementById("empty-cafe"),
   listOtrasBebidas: document.getElementById("list-otras-bebidas"),
@@ -521,17 +521,6 @@ function hydrateBrand() {
   if (el.currentYear) {
     el.currentYear.textContent = String(new Date().getFullYear());
   }
-
-  // Contadores en las pestañas
-  const countCafe = MENU_ITEMS.filter((i) => i.group === "cafe").length;
-  const countBebidas = MENU_ITEMS.filter((i) => i.group === "otras-bebidas").length;
-  const countPostres = MENU_ITEMS.filter((i) => i.group === "postres").length;
-  const c1 = document.getElementById("count-cafe");
-  const c2 = document.getElementById("count-otras-bebidas");
-  const c3 = document.getElementById("count-postres");
-  if (c1) c1.textContent = String(countCafe);
-  if (c2) c2.textContent = String(countBebidas);
-  if (c3) c3.textContent = String(countPostres);
 }
 
 /* =========================================================
@@ -643,21 +632,17 @@ function activateTab(tabId, options = {}) {
 
   state.activeTab = tabId;
 
-  // Actualizar botones del tablist
+  // Actualizar pestañas activas en la barra superior
   el.tabButtons.forEach((btn) => {
     const isActive = btn.dataset.tab === tabId;
     btn.classList.toggle("is-active", isActive);
     btn.setAttribute("aria-selected", String(isActive));
     btn.tabIndex = isActive ? 0 : -1;
-    if (isActive) {
-      // Asegurar que la pestaña activa sea visible si hay scroll horizontal en móvil
-      btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-      if (focusTab) btn.focus();
-    }
+    if (isActive && focusTab) btn.focus();
   });
 
-  // Actualizar enlaces activos en navegación superior
-  el.navTabLinks.forEach((link) => {
+  // Actualizar estado activo en navegación móvil
+  el.mobileTabLinks.forEach((link) => {
     link.classList.toggle("is-active", link.dataset.gotoTab === tabId);
   });
 
@@ -1027,10 +1012,10 @@ function bindEvents() {
     }
   });
 
-  // Clic y teclado en la barra de 4 pestañas
+  // Clic y teclado en las 4 pestañas de la barra de navegación superior
   el.tabButtons.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      activateTab(btn.dataset.tab);
+      activateTab(btn.dataset.tab, { scrollToTabs: true });
     });
     btn.addEventListener("keydown", (event) => {
       let nextIdx = -1;
