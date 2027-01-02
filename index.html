@@ -321,8 +321,7 @@
               </div>
             </div>
 
-            <div class="featured-strip" id="featured-cafe"></div>
-            <div class="menu-grid" id="list-cafe" aria-live="polite"></div>
+            <div class="product-grid" id="list-cafe" aria-live="polite"></div>
             <div class="panel-empty" id="empty-cafe" hidden>
               <p>No hay cafés que coincidan con los filtros seleccionados.</p>
               <button type="button" class="btn btn-outline-dark btn-sm" data-clear-diet>
@@ -371,7 +370,7 @@
               </div>
             </div>
 
-            <div class="menu-grid" id="list-otras-bebidas" aria-live="polite"></div>
+            <div class="product-grid product-grid-four" id="list-otras-bebidas" aria-live="polite"></div>
             <div class="panel-empty" id="empty-otras-bebidas" hidden>
               <p>No hay bebidas que coincidan con los filtros seleccionados.</p>
               <button type="button" class="btn btn-outline-dark btn-sm" data-clear-diet>
@@ -420,8 +419,7 @@
               </div>
             </div>
 
-            <div class="featured-strip featured-strip-single" id="featured-postres"></div>
-            <div class="menu-grid" id="list-postres" aria-live="polite"></div>
+            <div class="product-grid" id="list-postres" aria-live="polite"></div>
             <div class="panel-empty" id="empty-postres" hidden>
               <p>No hay postres que coincidan con los filtros seleccionados.</p>
               <button type="button" class="btn btn-outline-dark btn-sm" data-clear-diet>
@@ -438,8 +436,7 @@
                 </svg>
               </summary>
               <div class="salados-content">
-                <div class="featured-strip featured-strip-single" id="featured-salados"></div>
-                <div class="menu-grid" id="list-salados"></div>
+                <div class="product-grid product-grid-four" id="list-salados"></div>
               </div>
             </details>
           </div>
@@ -503,6 +500,16 @@
                       <span class="field-label">Hora</span>
                       <select id="res-time" name="time" required></select>
                     </label>
+
+                    <label class="form-field reserve-field-full">
+                      <span class="field-label">Comentarios o nota (opcional)</span>
+                      <textarea
+                        id="res-notes"
+                        name="notes"
+                        rows="2"
+                        placeholder="Ej. Mesa cerca de la ventana, cumpleaños, silla para bebé..."
+                      ></textarea>
+                    </label>
                   </div>
 
                   <p class="reserve-error" id="reserve-error" role="alert" hidden></p>
@@ -540,7 +547,7 @@
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.79 14.07c-.24.67-1.4 1.29-1.94 1.37-.5.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.02 1.27 2.31 1.42.29.14.45.12.62-.07.17-.19.71-.83.9-1.12.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.21.55.33.07.12.07.69-.17 1.36Z" />
                       </svg>
-                      <span>Enviar por WhatsApp</span>
+                      <span>Abrir WhatsApp</span>
                     </a>
                     <button type="button" class="btn btn-outline-dark btn-full" id="reserve-new-btn">
                       Hacer otra reserva
@@ -631,7 +638,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  +54 9 11 0000-0000
+                  +54 9 3755 41-4272
                 </a>
               </li>
             </ul>

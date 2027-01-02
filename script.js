@@ -6,8 +6,8 @@ const CAFE_CONFIG = {
   brandName: "Bruma",
   fullName: "Bruma Café",
   tagline: "Café de especialidad",
-  whatsappNumber: "5491100000000", // Reemplazar con tu número real (sin + ni espacios)
-  phoneDisplay: "+54 9 11 0000-0000",
+  whatsappNumber: "5493755414272", // Número real de WhatsApp (sin + ni espacios)
+  phoneDisplay: "+54 9 3755 41-4272",
   email: "hola@brumacafe.com",
   instagramHandle: "@bruma.cafe",
   instagramUrl: "https://instagram.com",
@@ -101,6 +101,8 @@ const MENU_ITEMS = [
     description:
       "Extracción de 18 g de Colombia Huila con cuerpo cremoso y notas a cacao amargo y avellana.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "assets/espresso-doble.jpg",
+    imageAlt: "Espresso doble recién servido en taza de cafetería con luz cálida",
   },
   {
     id: "capuccino-casa",
@@ -111,6 +113,8 @@ const MENU_ITEMS = [
     description:
       "Doble shot, espuma cremosa aterciopelada y toque opcional de cacao amargo orgánico.",
     dietary: ["Sin Gluten"],
+    image: "assets/capuccino-casa.jpg",
+    imageAlt: "Capuccino cremoso con arte latte en taza de cerámica",
   },
   {
     id: "latte-avena-cardamomo",
@@ -121,6 +125,8 @@ const MENU_ITEMS = [
     description:
       "Espresso balanceado, bebida de avena barista y sirope casero de cardamomo recién molido.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "assets/latte-avena-cardamomo.jpg",
+    imageAlt: "Latte caliente con arte latte sobre mesa de madera",
   },
   {
     id: "iced-latte-caramelo",
@@ -131,6 +137,8 @@ const MENU_ITEMS = [
     description:
       "Doble espresso sobre hielo cristal, leche a elección y caramelo artesanal con sal marina.",
     dietary: ["Sin Gluten"],
+    image: "assets/iced-latte-caramelo.jpg",
+    imageAlt: "Vaso de iced latte de caramelo salado con hielo",
   },
   {
     id: "espresso-tonic-romero",
@@ -141,6 +149,8 @@ const MENU_ITEMS = [
     description:
       "Shot intenso de tueste medio, tónica botánica seca y rama fresca de romero de huerta.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "assets/espresso-tonic-romero.jpg",
+    imageAlt: "Espresso tonic frío con hielo y toque cítrico",
   },
 
   // ================= OTRAS BEBIDAS (sin café) =================
@@ -153,6 +163,8 @@ const MENU_ITEMS = [
     description:
       "Matcha ceremonial japonés batido con chasen sobre hielo y bebida de almendras cremosa.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "https://images.pexels.com/photos/8004561/pexels-photo-8004561.jpeg?auto=compress&cs=tinysrgb&w=800",
+    imageAlt: "Vaso de matcha latte helado con leche vegetal",
   },
   {
     id: "chai-latte-especiado",
@@ -163,6 +175,8 @@ const MENU_ITEMS = [
     description:
       "Té negro infusionado con canela, jengibre, cardamomo y clavo sobre leche cremosa a elección.",
     dietary: ["Sin Gluten"],
+    image: "https://images.pexels.com/photos/11833310/pexels-photo-11833310.jpeg?auto=compress&cs=tinysrgb&w=800",
+    imageAlt: "Chai latte especiado en taza de cerámica con rama de canela",
   },
   {
     id: "limonada-hibiscus",
@@ -173,6 +187,8 @@ const MENU_ITEMS = [
     description:
       "Infusión fría de flores de hibiscus, jugo de limón recién exprimido, toque de jengibre y soda.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "https://images.pexels.com/photos/17429050/pexels-photo-17429050.jpeg?auto=compress&cs=tinysrgb&w=800",
+    imageAlt: "Vaso refrescante de limonada de hibiscus con hielo y lima",
   },
   {
     id: "jugo-naranja-curcuma",
@@ -183,6 +199,8 @@ const MENU_ITEMS = [
     description:
       "Naranjas dulces exprimidas al momento con zanahoria fresca, cúrcuma rallada y un dejo de miel o agave.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "https://images.pexels.com/photos/14510445/pexels-photo-14510445.jpeg?auto=compress&cs=tinysrgb&w=800",
+    imageAlt: "Vaso de jugo natural de naranja recién exprimido sobre mesa de madera",
   },
 
   // ================= POSTRES (pastelería, tortas y dulces) =================
@@ -209,6 +227,8 @@ const MENU_ITEMS = [
     description:
       "Laminado clásico de corteza hojaldrada y miga alveolar ligera, tibio desde las ocho.",
     dietary: [],
+    image: "https://images.pexels.com/photos/3892469/pexels-photo-3892469.jpeg?auto=compress&cs=tinysrgb&w=800",
+    imageAlt: "Croissant artesanal de manteca recién horneado",
   },
   {
     id: "cookie-choco-avellana",
@@ -219,6 +239,8 @@ const MENU_ITEMS = [
     description:
       "Elaborada con harina de almendras, chocolate 70% cacao, avellanas tostadas y escamas de sal.",
     dietary: ["Sin Gluten"],
+    image: "assets/cookie-choco-avellana.jpg",
+    imageAlt: "Cookie artesanal con chips de chocolate en plato de cerámica",
   },
   {
     id: "budin-limon-amapola",
@@ -229,6 +251,8 @@ const MENU_ITEMS = [
     description:
       "Húmedo y aromático, preparado con aceite de oliva suave, ralladura cítrica y semillas de amapola.",
     dietary: ["Vegano"],
+    image: "assets/budin-limon-amapola.jpg",
+    imageAlt: "Porción de budín de limón sobre tabla de madera",
   },
   {
     id: "tarta-almendras-peras",
@@ -239,6 +263,8 @@ const MENU_ITEMS = [
     description:
       "Base crocante de trigo sarraceno, crema vegetal de vainilla en rama y peras asadas a la canela.",
     dietary: ["Vegano", "Sin Gluten"],
+    image: "https://images.pexels.com/photos/15560046/pexels-photo-15560046.jpeg?auto=compress&cs=tinysrgb&w=800",
+    imageAlt: "Tarta casera de peras asadas y almendras",
   },
 
   // ================= SALADOS (conservados en desplegable discreto) =================
@@ -265,6 +291,8 @@ const MENU_ITEMS = [
     description:
       "Huevos pastoriles cremosos, ricotta tibia, hierbas aromáticas y pan artesanal libre de gluten.",
     dietary: ["Sin Gluten"],
+    image: "assets/bowl-huevos-ricotta.jpg",
+    imageAlt: "Desayuno con huevos revueltos cremosos y pan tostado",
   },
   {
     id: "sandwich-hongos",
@@ -275,6 +303,8 @@ const MENU_ITEMS = [
     description:
       "Portobellos glaseados al tomillo, hummus de zanahoria asada y rúcula en ciabatta tibia.",
     dietary: ["Vegano"],
+    image: "assets/sandwich-hongos.jpg",
+    imageAlt: "Tostón artesanal de hongos salteados en plato oscuro",
   },
   {
     id: "arepa-maiz-cabra",
@@ -285,6 +315,8 @@ const MENU_ITEMS = [
     description:
       "Maíz blanco grillado al momento, palta fresca, queso de cabra tibio y pico de gallo suave.",
     dietary: ["Sin Gluten"],
+    image: "assets/arepa-maiz-cabra.jpg",
+    imageAlt: "Arepa artesanal servida con guarnición fresca",
   },
 ];
 
@@ -318,15 +350,12 @@ const el = {
     reservar: document.getElementById("panel-reservar"),
   },
   navTabLinks: Array.from(document.querySelectorAll(".nav-tab-link")),
-  featuredCafe: document.getElementById("featured-cafe"),
   listCafe: document.getElementById("list-cafe"),
   emptyCafe: document.getElementById("empty-cafe"),
   listOtrasBebidas: document.getElementById("list-otras-bebidas"),
   emptyOtrasBebidas: document.getElementById("empty-otras-bebidas"),
-  featuredPostres: document.getElementById("featured-postres"),
   listPostres: document.getElementById("list-postres"),
   emptyPostres: document.getElementById("empty-postres"),
-  featuredSalados: document.getElementById("featured-salados"),
   listSalados: document.getElementById("list-salados"),
   menuFootnote: document.getElementById("menu-footnote"),
   // Reserva
@@ -335,6 +364,7 @@ const el = {
   resGuests: document.getElementById("res-guests"),
   resDate: document.getElementById("res-date"),
   resTime: document.getElementById("res-time"),
+  resNotes: document.getElementById("res-notes"),
   reserveError: document.getElementById("reserve-error"),
   reserveConfirmation: document.getElementById("reserve-confirmation"),
   confirmCode: document.getElementById("confirm-code"),
@@ -537,20 +567,20 @@ function matchesDiet(item) {
   return [...state.dietary].every((tag) => item.dietary.includes(tag));
 }
 
-function renderFeaturedCard(item) {
+function renderProductCard(item) {
   return `
-    <article class="featured-card">
-      <div class="featured-media">
+    <article class="product-card">
+      <div class="product-media">
         <img
           src="${escapeHtml(item.image)}"
           alt="${escapeHtml(item.imageAlt || item.name)}"
-          width="640"
-          height="480"
-          loading="lazy"
+          width="800"
+          height="600"
+          decoding="async"
         />
-        <span class="fav-badge">${escapeHtml(item.badge || item.sublabel)}</span>
+        ${item.badge ? `<span class="fav-badge">${escapeHtml(item.badge)}</span>` : ""}
       </div>
-      <div class="featured-body">
+      <div class="product-body">
         <div class="menu-card-head">
           <h3 class="menu-card-title">${escapeHtml(item.name)}</h3>
           <span class="price">${formatPrice(item.price)}</span>
@@ -568,65 +598,32 @@ function renderFeaturedCard(item) {
   `;
 }
 
-function renderTextCard(item, idx = 0) {
-  const delay = Math.min(idx * 25, 180);
-  return `
-    <article class="menu-card" style="animation-delay: ${delay}ms">
-      <div>
-        <div class="menu-card-head">
-          <h3 class="menu-card-title">${escapeHtml(item.name)}</h3>
-          <span class="price">${formatPrice(item.price)}</span>
-        </div>
-        <p class="menu-card-desc">${escapeHtml(item.description)}</p>
-      </div>
-      <div class="menu-card-foot">
-        <div class="menu-card-tags">
-          ${item.sublabel ? `<span class="category-tag">${escapeHtml(item.sublabel)}</span>` : ""}
-          ${renderDietTags(item.dietary)}
-        </div>
-        ${renderActionControl(item.id)}
-      </div>
-    </article>
-  `;
-}
-
 function renderAllGroups() {
-  // Café
+  // Café (todos con fotografía uniforme)
   const cafeItems = MENU_ITEMS.filter((i) => i.group === "cafe" && matchesDiet(i));
-  const cafeFeatured = cafeItems.filter((i) => i.featured && i.image);
-  const cafeRegular = cafeItems.filter((i) => !(i.featured && i.image));
-  el.featuredCafe.innerHTML = cafeFeatured.map(renderFeaturedCard).join("");
-  el.featuredCafe.hidden = cafeFeatured.length === 0;
-  el.listCafe.innerHTML = cafeRegular.map(renderTextCard).join("");
-  el.listCafe.hidden = cafeRegular.length === 0;
+  el.listCafe.innerHTML = cafeItems.map(renderProductCard).join("");
+  el.listCafe.hidden = cafeItems.length === 0;
   el.emptyCafe.hidden = cafeItems.length > 0;
 
-  // Otras Bebidas
+  // Otras Bebidas (todos con fotografía uniforme)
   const bebidasItems = MENU_ITEMS.filter(
     (i) => i.group === "otras-bebidas" && matchesDiet(i)
   );
-  el.listOtrasBebidas.innerHTML = bebidasItems.map(renderTextCard).join("");
+  el.listOtrasBebidas.innerHTML = bebidasItems.map(renderProductCard).join("");
   el.listOtrasBebidas.hidden = bebidasItems.length === 0;
   el.emptyOtrasBebidas.hidden = bebidasItems.length > 0;
 
-  // Postres
+  // Postres (todos con fotografía uniforme)
   const postresItems = MENU_ITEMS.filter(
     (i) => i.group === "postres" && matchesDiet(i)
   );
-  const postresFeatured = postresItems.filter((i) => i.featured && i.image);
-  const postresRegular = postresItems.filter((i) => !(i.featured && i.image));
-  el.featuredPostres.innerHTML = postresFeatured.map(renderFeaturedCard).join("");
-  el.featuredPostres.hidden = postresFeatured.length === 0;
-  el.listPostres.innerHTML = postresRegular.map(renderTextCard).join("");
-  el.listPostres.hidden = postresRegular.length === 0;
+  el.listPostres.innerHTML = postresItems.map(renderProductCard).join("");
+  el.listPostres.hidden = postresItems.length === 0;
   el.emptyPostres.hidden = postresItems.length > 0;
 
-  // Salados (conservados intactos dentro del desplegable en Postres)
+  // Salados (conservados con fotografía uniforme dentro del desplegable)
   const saladosItems = MENU_ITEMS.filter((i) => i.group === "salados");
-  const saladosFeatured = saladosItems.filter((i) => i.featured && i.image);
-  const saladosRegular = saladosItems.filter((i) => !(i.featured && i.image));
-  el.featuredSalados.innerHTML = saladosFeatured.map(renderFeaturedCard).join("");
-  el.listSalados.innerHTML = saladosRegular.map(renderTextCard).join("");
+  el.listSalados.innerHTML = saladosItems.map(renderProductCard).join("");
 }
 
 function syncDietaryChipsUI() {
@@ -745,11 +742,18 @@ function initReservationForm() {
     const guests = el.resGuests.value;
     const dateVal = el.resDate.value;
     const timeVal = el.resTime.value;
+    const notes = el.resNotes ? el.resNotes.value.trim() : "";
 
     if (!name || name.length < 2) {
       el.reserveError.textContent = "Ingresá tu nombre para registrar la reserva.";
       el.reserveError.hidden = false;
       el.resName.focus();
+      return;
+    }
+    if (!guests) {
+      el.reserveError.textContent = "Seleccioná la cantidad de personas.";
+      el.reserveError.hidden = false;
+      el.resGuests.focus();
       return;
     }
     if (!dateVal) {
@@ -772,33 +776,42 @@ function initReservationForm() {
       weekday: "long",
       day: "numeric",
       month: "long",
+      year: "numeric",
     });
     const guestsLabel = guests === "1" ? "1 persona" : `${guests} personas`;
     const codeNum = Math.floor(100 + Math.random() * 900);
     const code = `BRM-${codeNum}`;
 
     el.confirmCode.textContent = `Código #${code}`;
-    el.confirmSummary.textContent = `${name}, tu mesa para ${guestsLabel} quedó reservada para el ${formattedDate} a las ${timeVal} hs en ${CAFE_CONFIG.fullName}.`;
+    const notePreview = notes ? ` Comentarios: "${notes}".` : "";
+    el.confirmSummary.textContent = `${name}, preparamos tu reserva para ${guestsLabel} el ${formattedDate} a las ${timeVal} hs en ${CAFE_CONFIG.fullName}.${notePreview} Estamos abriendo WhatsApp para enviarla.`;
 
-    const waMsg = [
-      `¡Hola ${CAFE_CONFIG.fullName}! Quisiera confirmar mi reserva de mesa:`,
-      `• Código: #${code}`,
-      `• Nombre: ${name}`,
-      `• Personas: ${guestsLabel}`,
-      `• Fecha: ${formattedDate}`,
-      `• Hora: ${timeVal} hs`,
-    ].join("\n");
-    el.confirmWhatsappBtn.href = buildWhatsAppUrl(waMsg);
+    const waLines = [
+      `Hola! Quiero confirmar una reserva de mesa en ${CAFE_CONFIG.fullName}.`,
+      `- Nombre: ${name}`,
+      `- Personas: ${guests}`,
+      `- Fecha: ${formattedDate}`,
+      `- Hora: ${timeVal} hs`,
+    ];
+    if (notes) {
+      waLines.push(`- Comentarios: ${notes}`);
+    }
+    const waUrl = buildWhatsAppUrl(waLines.join("\n"));
+    el.confirmWhatsappBtn.href = waUrl;
 
     el.reservationForm.hidden = true;
     el.reserveConfirmation.hidden = false;
-    showToast("Reserva registrada correctamente");
+    showToast("Abriendo WhatsApp para confirmar tu reserva…");
+
+    // Abrir WhatsApp automáticamente desde el gesto de envío
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
   el.reserveNewBtn.addEventListener("click", () => {
     el.reserveConfirmation.hidden = true;
     el.reservationForm.hidden = false;
     el.resName.value = "";
+    if (el.resNotes) el.resNotes.value = "";
     el.resName.focus();
   });
 }
